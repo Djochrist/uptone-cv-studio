@@ -4,8 +4,17 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-APP_ENV = os.getenv("APP_ENV", "development")
+APP_ENV = os.getenv("APP_ENV", "development").lower()
+if APP_ENV == "prod":
+    APP_ENV = "production"
 AUTH_MODE = os.getenv("AUTH_MODE", "demo").lower()
+if AUTH_MODE not in {"demo", "supabase"}:
+    raise RuntimeError("AUTH_MODE doit être 'demo' ou 'supabase'.")
+if APP_ENV == "production" and AUTH_MODE == "demo":
+    raise RuntimeError(
+        "AUTH_MODE=demo est interdit en production (APP_ENV=production) : "
+        "configurez AUTH_MODE=supabase."
+    )
 DEV_BEARER_TOKEN = os.getenv("DEV_BEARER_TOKEN", "local-dev-token")
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_JWKS_URL = os.getenv("SUPABASE_JWKS_URL", "") or (

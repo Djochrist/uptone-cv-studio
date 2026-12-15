@@ -16,15 +16,14 @@ Les CV fournis sont traités comme des **références professionnelles**, confor
 
 ## 2. Résultat de l'inventaire
 
-- 3 795 PDF complets récupérés et structurés depuis l'archive principale accessible.
-- 3 000 PDF dans les trois premiers lots internes complets.
-- 795 PDF complets récupérés dans le quatrième lot avant une entrée PDF tronquée.
+- 5 000 PDF complets intégrés depuis l'archive `Cv_Dataset/files.zip` (5 lots de 1 000 CV).
+- Les 1 205 CV complémentaires (CV03796 à CV05000) ont été ajoutés aux dérivés anonymisés et au RAG via `tools/import_cv_source_archive.py`.
 - 16 variantes de présentation détectées.
 - 86 intitulés professionnels distincts.
-- 1 951 documents avec une variante de modèle indiquant une photo.
+- 2 546 documents avec une variante de modèle indiquant une photo.
 - Les deux PDF supplémentaires `exemple_3_pages.pdf` et `exemple_4_pages.pdf` sont des doublons binaires exacts de CV déjà intégrés (CV00005 et CV00041). Ils ne sont pas comptés une deuxième fois.
 
-**Limite de la source :** l'archive externe `files.zip` est tronquée. Le présent paquet ne contient donc pas 5 000 enregistrements PDF récupérés. Les CV non récupérés ne sont pas inventés ni comptés. Pour compléter l'inventaire, il faudra renvoyer une archive complète ou les lots manquants.
+**Source privée :** les PDF bruts restent dans `Cv_Dataset/`, ignoré par Git. Seuls les textes anonymisés, l'inventaire (hashs) et les chunks RAG sont versionnés.
 
 Les documents PDF sont textuels et ont été extraits sans OCR. L'extraction tient compte des colonnes et des barres latérales afin de limiter le mélange entre les rubriques.
 
@@ -95,7 +94,7 @@ Tous les exemples sont marqués `requires_human_review=true`. Ils doivent être 
 
 ### `data/rag/cv_rag_documents.jsonl`
 
-35 730 fragments préparés pour un index RAG. Ils couvrent notamment :
+47 259 fragments préparés pour un index RAG, couvrant les 5 000 CV anonymisés. Ils couvrent notamment :
 - résumés professionnels ;
 - compétences ;
 - expériences ;
@@ -104,7 +103,7 @@ Tous les exemples sont marqués `requires_human_review=true`. Ils doivent être 
 - méthodes de travail ;
 - points forts.
 
-Les contacts directs, noms d'employeurs et noms d'établissements ne sont pas inclus dans les fragments générés. Les documents ne sont pas encore vectorisés : il reste à choisir un modèle d'embedding, calculer les vecteurs et créer l'index (par exemple PostgreSQL + pgvector).
+Les contacts directs, noms d'employeurs et noms d'établissements ne sont pas inclus dans les fragments générés. Le backend expose déjà une recherche lexicale BM25 via `GET /v1/rag/search` ; un index sémantique par embeddings (par exemple PostgreSQL + pgvector) reste une amélioration future.
 
 ### `data/interview/`
 

@@ -111,7 +111,7 @@ Toutes les routes `/v1` nécessitent une authentification. Toutes les ressources
 - `propose_cv_tailoring`
 - `apply_cv_tailoring`
 
-L'outil de recherche dans la bibliothèque PDF n'est pas inclus : le RAG existant reste indépendant.
+La recherche RAG n'est pas un outil du modèle : l'orchestrateur peut appeler `GET /v1/rag/search?q=...&profession=...&section=...` (BM25 lexical sur les chunks anonymisés) et transmettre les références au modèle comme inspiration de formulation, sans jamais en faire des faits du candidat.
 
 ## 6. Cycle de vie d'une action sensible
 
@@ -169,7 +169,7 @@ Le fichier source reste conservé quand la photo est retirée du CV. L'asset n'e
 
 Si le CV change après l'aperçu, l'export est refusé et un nouvel aperçu est nécessaire.
 
-Les huit identifiants de modèles sont pris en charge. Dans ce MVP, ils partagent un moteur PDF commun avec des styles/couleurs distincts; les compositions graphiques avancées (vraies colonnes latérales, éditeur drag-and-drop, pagination ATS, choix typographiques) peuvent être développées ensuite.
+Les huit identifiants de modèles sont pris en charge avec des compositions distinctes inspirées du corpus de référence : classique, colonne de titres, barres latérales gauche/droite (contact/langues/certifications en panneau), bandeau supérieur, chronologie, encadré et liseré. Le moteur reste commun (ReportLab/Helvetica intégrée) ; l'éditeur drag-and-drop et le choix de polices restent des évolutions ultérieures.
 - Avant `add_cv_experience`, l'agent doit demander et faire confirmer si l'activité est terminée ou toujours en cours. Le contrat v1.2 ne possède pas de champ `status`; le backend utilise les marqueurs de période (`en cours`, `à ce jour`, `present`, `current`) pour reconnaître une activité en cours, et considère sinon l'activité comme terminée après confirmation. Ne pas appeler l'outil si ce statut reste incertain.
 - Le preset de recadrage `face_center` est un positionnement vertical heuristique, pas une détection biométrique du visage.
 
@@ -200,8 +200,8 @@ Les tests couvrent l'authentification, le brouillon, un outil sensible, l'ajout 
 - Les événements d'audit sont enregistrés, mais une politique de rétention/export est à définir.
 - Prévoir un nettoyage planifié des anciens aperçus et fichiers, une suppression complète de compte, des sauvegardes, des limites de débit et une journalisation sans données personnelles sensibles.
 - L'analyse d'offre intégrée est une extraction heuristique simple; le modèle peut l'enrichir, mais doit s'appuyer sur le texte source et ne pas inventer d'exigences.
-- Le moteur PDF est fonctionnel pour un MVP mais doit être validé sur un corpus de CV réels avant commercialisation. Les huit identifiants de modèles ont des styles et accents propres; les compositions avancées multi-colonnes ne sont pas encore un éditeur graphique complet.
-- `sidebar` est accepté dans les options de placement de photo, mais le rendu actuel la place dans l'en-tête droit. Un vrai panneau latéral est une amélioration de mise en page à réaliser.
+- Le moteur PDF couvre les huit gabarits du corpus (barres latérales, colonne de titres, bandeau, chronologie, encadré, liseré), mais doit encore être validé visuellement sur un jeu de CV réels avant commercialisation. Ce n'est pas un éditeur graphique drag-and-drop.
+- Pour les gabarits `barre_gauche`/`barre_droite`, la photo est rendue dans le panneau latéral ; avec un autre gabarit, le placement `sidebar` retombe sur l'en-tête.
 - La validation JSON Schema des outils ne remplace pas une validation métier ou une confirmation utilisateur.
 
 ## 12. Structure

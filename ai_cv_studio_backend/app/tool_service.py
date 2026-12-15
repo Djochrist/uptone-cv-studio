@@ -9,7 +9,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 from jsonschema import Draft202012Validator
 from PIL import Image, ImageOps
-from sqlalchemy import select, desc
+from sqlalchemy import select, desc, update
 from sqlalchemy.orm import Session
 
 from app.config import (
@@ -126,6 +126,30 @@ def _save_draft(db, row, content, action, details=None):
     db.refresh(row)
     return row
 
+def _latest_profile_asset(db: Session, user_id: str):
+    return db.scalar(
+        select(Asset).where(
+            Asset.user_id == user_id, Asset.kind == "profile_photo"
+        ).order_by(desc(Asset.created_at))
+    )
+
+
+def _confirmation_resource_ref(db: Session, user_id: str, tool_name: str):
+    """Fige la ressource photo visée au moment où l'utilisateur confirme."""
+    if tool_name == "attach_latest_profile_photo":
+        asset = _latest_profile_asset(db, user_id)
+        if asset is None:
+            raise HTTPException(status_code=409, detail="Aucune photo n'a encore été téléversée.")
+        return asset.id
+    if tool_name in ("crop_profile_photo", "remove_profile_photo"):
+        row = db.get(CvDraft, user_id)
+        asset_id = row.content.get("photo_asset_id") if row else None
+        if not asset_id:
+            raise HTTPException(status_code=409, detail="Aucune photo n'est associée au CV.")
+        return asset_id
+    return None
+
+
 def create_confirmation(db: Session, user_id: str, tool_name: str, arguments: dict):
     validate_tool_args(tool_name, arguments)
     policy = POLICY.get(tool_name, {})
@@ -137,6 +161,7 @@ def create_confirmation(db: Session, user_id: str, tool_name: str, arguments: di
     record = Confirmation(
         id=_uid("confirm"), user_id=user_id, tool_name=tool_name,
         args_hash=canonical_hash(arguments),
+        resource_ref=_confirmation_resource_ref(db, user_id, tool_name),
         expires_at=utcnow() + timedelta(minutes=10)
     )
     db.add(record)
@@ -147,8 +172,11 @@ def _consume_confirmation(db, user_id, tool_name, args):
     policy = POLICY.get(tool_name, {})
     requires = bool(policy.get("requires_candidate_confirmation")) or tool_name == "update_cv_experience"
     if not requires:
-        return
+        return None
     now = utcnow()
+    # Sélectionne seulement le candidat le plus récent, puis consomme par un
+    # UPDATE conditionnel atomique : deux requêtes concurrentes ne peuvent
+    # pas toutes deux passer le filtre consumed=False.
     row = db.scalar(
         select(Confirmation).where(
             Confirmation.user_id == user_id,
@@ -163,9 +191,32 @@ def _consume_confirmation(db, user_id, tool_name, args):
             status_code=409,
             detail="Confirmation explicite absente ou expirée. Demandez au candidat de confirmer cette action dans l'interface."
         )
-    row.consumed = True
-    db.add(row)
+    result = db.execute(
+        update(Confirmation)
+        .where(
+            Confirmation.id == row.id,
+            Confirmation.user_id == user_id,
+            Confirmation.tool_name == tool_name,
+            Confirmation.args_hash == canonical_hash(args),
+            Confirmation.consumed.is_(False),
+            Confirmation.expires_at > now,
+        )
+        .values(consumed=True)
+        # SQLite renvoie expires_at sans tz dans l'identity map ; éviter une
+        # réévaluation ORM Python de la condition pendant la synchronisation.
+        .execution_options(synchronize_session=False)
+    )
     db.commit()
+    if result.rowcount != 1:
+        raise HTTPException(
+            status_code=409,
+            detail="Confirmation explicite absente ou expirée. Demandez au candidat de confirmer cette action dans l'interface."
+        )
+    confirmed = db.get(Confirmation, row.id)
+    if confirmed is not None:
+        db.refresh(confirmed)
+        db.expunge(confirmed)
+    return confirmed
 
 def _append_confirmed_fact(cv, field, value, evidence=None):
     cv.setdefault("confirmed_facts", []).append({
@@ -192,7 +243,7 @@ def _render_path(cv, user_id, template_id, include_photo, kind):
 
 def execute_tool(db: Session, user_id: str, tool_name: str, arguments: dict):
     validate_tool_args(tool_name, arguments)
-    _consume_confirmation(db, user_id, tool_name, arguments)
+    confirmation = _consume_confirmation(db, user_id, tool_name, arguments)
     row = _draft(db, user_id)
     cv = copy.deepcopy(row.content)
     a = arguments
@@ -388,11 +439,19 @@ def execute_tool(db: Session, user_id: str, tool_name: str, arguments: dict):
         }
 
     elif tool_name == "attach_latest_profile_photo":
-        asset = db.scalar(select(Asset).where(
-            Asset.user_id == user_id, Asset.kind == "profile_photo"
-        ).order_by(desc(Asset.created_at)))
-        if asset is None:
-            raise HTTPException(409, detail="Aucune photo n'a encore été téléversée.")
+        confirmed_asset_id = confirmation.resource_ref if confirmation else None
+        if not confirmed_asset_id:
+            raise HTTPException(
+                status_code=409,
+                detail="Confirmation photo sans asset associé. Importez puis confirmez à nouveau la photo."
+            )
+        latest_asset = _latest_profile_asset(db, user_id)
+        if latest_asset is None or latest_asset.id != confirmed_asset_id:
+            raise HTTPException(
+                status_code=409,
+                detail="La photo a changé après la confirmation. Vérifiez la dernière photo importée puis confirmez à nouveau."
+            )
+        asset = _require_owner_asset(db, user_id, confirmed_asset_id)
         attached_asset = asset
         if a["shape"] in ("circle", "rounded"):
             with Image.open(asset.path) as source_image:
@@ -435,6 +494,11 @@ def execute_tool(db: Session, user_id: str, tool_name: str, arguments: dict):
     elif tool_name == "crop_profile_photo":
         if not cv.get("photo_asset_id"):
             raise HTTPException(409, detail="Aucune photo n'est associée au CV.")
+        if not confirmation or confirmation.resource_ref != cv.get("photo_asset_id"):
+            raise HTTPException(
+                status_code=409,
+                detail="La photo confirmée a changé. Vérifiez l'aperçu puis confirmez à nouveau le recadrage."
+            )
         asset = _require_owner_asset(db, user_id, cv["photo_asset_id"])
         source = Path(asset.path)
         with Image.open(source) as img:
@@ -512,6 +576,11 @@ def execute_tool(db: Session, user_id: str, tool_name: str, arguments: dict):
         }
 
     elif tool_name == "remove_profile_photo":
+        if not confirmation or confirmation.resource_ref != cv.get("photo_asset_id"):
+            raise HTTPException(
+                status_code=409,
+                detail="La photo confirmée a changé. Confirmez à nouveau le retrait de la photo actuelle."
+            )
         old = cv.get("photo_asset_id")
         cv["photo_asset_id"] = None
         row = _save_draft(db, row, cv, tool_name, {"detached_asset_id": old})

@@ -3,7 +3,7 @@ from uuid import uuid4
 from datetime import timedelta
 import io
 
-from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Body
+from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Body, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
@@ -14,16 +14,18 @@ from sqlalchemy.orm import Session
 from app.config import (
     ASSET_DIR, MAX_PHOTO_MB, CORS_ORIGINS, AUTH_MODE, APP_ENV
 )
-from app.database import Base, engine, get_db
+from app.database import Base, engine, get_db, ensure_schema_compat
 from app.auth import get_current_user_id
 from app.models import CvDraft, Asset, Preview, ExportedFile, Confirmation, utcnow
-from app.cv_schema import new_cv
+from app.cv_schema import new_cv, validate_cv_content
+from app.rag_service import search_rag
 from app.tool_service import (
     TOOL_DEFS, OPENAI_TOOLS, TOOL_BY_NAME, POLICY, validate_tool_args,
     execute_tool, create_confirmation
 )
 
 Base.metadata.create_all(bind=engine)
+ensure_schema_compat()
 
 app = FastAPI(
     title="AI CV Studio Backend",
@@ -55,6 +57,21 @@ def health():
 @app.get("/v1/tools")
 def list_tools(user_id: str = Depends(get_current_user_id)):
     return {"tools": TOOL_DEFS, "openai_tools": OPENAI_TOOLS, "policy": POLICY}
+
+@app.get("/v1/rag/search")
+def rag_search(
+    q: str = Query(..., min_length=2),
+    profession: str | None = None,
+    section: str | None = None,
+    limit: int = Query(default=5, ge=1, le=20),
+    user_id: str = Depends(get_current_user_id),
+):
+    try:
+        results = search_rag(q, profession=profession, section=section, limit=limit)
+    except FileNotFoundError:
+        raise HTTPException(status_code=503, detail="Index RAG indisponible sur ce serveur.")
+    return {"results": results, "count": len(results)}
+
 
 @app.get("/v1/cv/draft")
 def get_draft(user_id: str = Depends(get_current_user_id), db: Session = Depends(get_db)):
@@ -95,6 +112,12 @@ def patch_draft(
     content = dict(row.content)
     content.update(req.patch)
     content["review_status"] = "needs_candidate_review"
+    errors = validate_cv_content(content)
+    if errors:
+        raise HTTPException(
+            status_code=422,
+            detail={"message": "CV invalide : corrigez les champs avant sauvegarde.", "errors": errors},
+        )
     row.content = content
     row.version += 1
     row.updated_at = utcnow()

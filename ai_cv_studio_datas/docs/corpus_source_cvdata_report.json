@@ -1,0 +1,27 @@
+{
+  "source_archive": "files.zip",
+  "source_labels": 5000,
+  "existing_before": 5000,
+  "added": 0,
+  "total_anonymized": 5000,
+  "rag_chunks_added": 0,
+  "rag_chunks_total": 47259,
+  "layouts": {
+    "classique": 625,
+    "colonne_titres": 625,
+    "barre_gauche": 625,
+    "barre_droite": 625,
+    "bandeau": 625,
+    "chronologie": 625,
+    "encadre": 625,
+    "lisere": 625
+  },
+  "pages": {
+    "2": 2528,
+    "3": 1547,
+    "4": 925
+  },
+  "photo_variant_count": 2546,
+  "raw_pdfs_versioned": false,
+  "note": "Les PDF bruts restent dans Cv_Dataset/ (ignoré par Git) ; seuls les dérivés anonymisés et les hashes d'inventaire sont versionnés."
+}

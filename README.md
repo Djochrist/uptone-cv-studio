@@ -30,9 +30,10 @@ Validations utiles (depuis `ai_cv_studio_datas/`) :
 ```powershell
 python tools/validate_v1_1.py
 python data/tool_agent_v3/validate_tool_agent_v3.py
+python tools/validate_dataset.py
 ```
 
-> Note : `python tools/validate_dataset.py` échoue sur le paquet livré car `data/cv_master_private.jsonl` est volontairement exclu.
+Le corpus de référence couvre 5 000 CV anonymisés et 47 259 chunks RAG. Les PDF bruts restent dans `Cv_Dataset/` (privé, ignoré par Git) ; le backend expose la recherche RAG via `GET /v1/rag/search`.
 
 ## Audit
 

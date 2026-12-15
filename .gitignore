@@ -31,6 +31,9 @@ Thumbs.db
 ai_cv_studio_backend/storage/*
 !ai_cv_studio_backend/storage/.gitkeep
 
+# Archives CV sources privées (ne jamais versionner les PDF bruts)
+Cv_Dataset/
+
 # Local temp
 *.log
 *.tmp

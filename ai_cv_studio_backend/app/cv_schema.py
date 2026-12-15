@@ -1,5 +1,9 @@
 import copy
+import json
+from pathlib import Path
 from uuid import uuid4
+
+from jsonschema import Draft202012Validator
 
 DEFAULT_SECTION_ORDER = [
     "professional_summary", "skills", "experience", "projects",
@@ -47,3 +51,20 @@ def new_cv(cv_id=None):
 def touch(cv: dict, new_status="needs_candidate_review"):
     cv["review_status"] = new_status
     return cv
+
+
+_SCHEMA_PATH = Path(__file__).parent / "data" / "candidate_cv.schema.json"
+CANDIDATE_CV_SCHEMA = json.loads(_SCHEMA_PATH.read_text(encoding="utf-8"))
+_CV_VALIDATOR = Draft202012Validator(CANDIDATE_CV_SCHEMA)
+
+
+def validate_cv_content(cv: dict):
+    """Retourne les erreurs de validation du CV complet (liste vide si valide)."""
+    errors = sorted(
+        _CV_VALIDATOR.iter_errors(cv),
+        key=lambda error: (list(error.path), error.message),
+    )
+    return [
+        {"path": list(error.path), "message": error.message}
+        for error in errors
+    ]

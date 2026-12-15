@@ -5,18 +5,18 @@
   "files": [
     {
       "path": "data/tool_agent_v3/all_examples_test.jsonl",
-      "sha256": "f2943eb6b692c733bb86f8f460eb0cbdc75ccce96b7cd41f72d8ea96413040db",
-      "bytes": 81129
+      "sha256": "2690d75ce2c429909553d1e58e7bad68803de6a48d6941ce73051da00d9d2af1",
+      "bytes": 155543
     },
     {
       "path": "data/tool_agent_v3/all_examples_train.jsonl",
-      "sha256": "5dfe6ae61c4fc2ec09e5878ef583e5ba20706bc8d21ce9f2d6ccedace2d65368",
-      "bytes": 534916
+      "sha256": "bad59ab74a572662a3776902a444977a7a1b582870685ad1a5a99b6545666a12",
+      "bytes": 1266408
     },
     {
       "path": "data/tool_agent_v3/all_examples_validation.jsonl",
-      "sha256": "b46e44182c79349fa89a3f12f4bb3e18a2014b46c8a4114eb5e691a555350faa",
-      "bytes": 122790
+      "sha256": "40201ce411c84f9017279209bfa24f1953bbba9688f047cec4505576c9456e0f",
+      "bytes": 151644
     },
     {
       "path": "data/tool_agent_v3/BACKEND_TOOL_CONTRACTS.md",
@@ -50,33 +50,33 @@
     },
     {
       "path": "data/tool_agent_v3/sft_test.jsonl",
-      "sha256": "6aeccac112c8eda3681b12e6c2827b0a8ff1f16fbebda1f51a82ae0bb0cf221d",
-      "bytes": 61792
+      "sha256": "d2d20de370eaaa21ad97a9d44b6656bcdb1e87f42d3f93d46b62b6451248bdb3",
+      "bytes": 117945
     },
     {
       "path": "data/tool_agent_v3/sft_test_metadata.jsonl",
-      "sha256": "93f2534715526638ecf2ad8ba64e47a772d767951f3793fc59ebedd3ee1c159b",
-      "bytes": 6982
+      "sha256": "df17a46ceae378d050878c051d5bdd5d3ea91278f6460bafce3857b98324f41c",
+      "bytes": 14923
     },
     {
       "path": "data/tool_agent_v3/sft_train.jsonl",
-      "sha256": "f8516ad2ae2be0f557e4ae81dd49d64e047127a60f064847a864df43d2cc5e41",
-      "bytes": 411236
+      "sha256": "29e606b490de023d5d743fb13536924392d50ee24deefa9984a889c21785bc18",
+      "bytes": 957609
     },
     {
       "path": "data/tool_agent_v3/sft_train_metadata.jsonl",
-      "sha256": "a2c1dc03a8a3a876a98bd54d47a051474b2debd9b7b851e9e6c4852c513e14db",
-      "bytes": 46786
+      "sha256": "010329b92a798ee161379637bc3ec936278bbc5ceb2ce07f6c132121bf02f787",
+      "bytes": 121087
     },
     {
       "path": "data/tool_agent_v3/sft_validation.jsonl",
-      "sha256": "7247d48ee9d207a557fece03c0ab200e1b3880a2833c4d6529204d50c4a6a4e2",
-      "bytes": 93643
+      "sha256": "7ef1656ed706b0da80ab1b92ff6b18180229dbeeb312a9c487f74b30434d467a",
+      "bytes": 114665
     },
     {
       "path": "data/tool_agent_v3/sft_validation_metadata.jsonl",
-      "sha256": "14094e7c877079f20a5ede37f7b26171872ace8eff42ed672093ae7272206bd5",
-      "bytes": 10613
+      "sha256": "4a7509d6600f61428c218c1077800d2536660d310fc712cf41ef2254bce42a20",
+      "bytes": 14793
     },
     {
       "path": "data/tool_agent_v3/tool_agent_v3_report.json",
@@ -105,13 +105,13 @@
     },
     {
       "path": "data/tool_agent_v3/validate_tool_agent_v3.py",
-      "sha256": "d371d055bb486c2aa674bad6af28045fa707c3bfff4c5d5cfeee9c4830f957b4",
-      "bytes": 2700
+      "sha256": "deec12bdeb321d40d851c25ca7fe3d39f0f2327b4f8b626d4107cdbc6d869517",
+      "bytes": 2708
     },
     {
       "path": "MANIFEST_V1_2.json",
-      "sha256": "8c3183a288f598be133186c6a22f210ad6bd7a44d23e9a1e6f348d5eca7a65f6",
-      "bytes": 334
+      "sha256": "25be02efa4000f70306c80319420c9005de82d6e39042bce094418de3a52efce",
+      "bytes": 351
     },
     {
       "path": "README_V1_2.md",

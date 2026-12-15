@@ -73,6 +73,7 @@ class Confirmation(Base):
     user_id: Mapped[str] = mapped_column(String(160), index=True, nullable=False)
     tool_name: Mapped[str] = mapped_column(String(100), nullable=False)
     args_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    resource_ref: Mapped[str | None] = mapped_column(String(64), nullable=True)
     consumed: Mapped[bool] = mapped_column(Boolean, default=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

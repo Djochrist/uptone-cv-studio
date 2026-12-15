@@ -8,5 +8,11 @@
     "source_type"
   ],
   "privacy": "No full name, email, phone, contact line, employer name or institution name is included in these chunks.",
-  "chunk_count": 35730
+  "chunk_count": 47259,
+  "source_cv_count": 5000,
+  "source_cv_range": [
+    "CV00001",
+    "CV05000"
+  ],
+  "backend_search": "BM25 lexical dans ai_cv_studio_backend/app/rag_service.py (/v1/rag/search)"
 }

@@ -66,12 +66,12 @@ def main():
         "tool_definitions": len(tools),
     })
 
-    expected_total = 3795
+    # Le corpus peut être étendu (ex. 3795 -> 5000 CV) : on valide la
+    # cohérence entre les fichiers plutôt qu'un total codé en dur.
+    expected_total = len(anon)
     if master is not None:
-        require(len(master) == expected_total, f"Master attendu {expected_total}, reçu {len(master)}")
-        require(len(anon) == len(master), "Le nombre d'enregistrements anonymisés ne correspond pas au master.")
+        require(len(master) == len(anon), "Le nombre d'enregistrements anonymisés ne correspond pas au master.")
     else:
-        require(len(anon) == expected_total, f"Anonymisé attendu {expected_total}, reçu {len(anon)}")
         print("INFO: data/cv_master_private.jsonl absent (exclusion attendue) - checks master ignorés.")
 
     # Comptes dynamiques (le dataset peut être re-split/re-nettoyé).
@@ -132,6 +132,10 @@ def main():
         anon_ids = {r["cv_id"] for r in anon}
         meta_ids = set(cv_splits.keys())
         require(anon_ids == meta_ids, "Les IDs metadata.csv ne correspondent pas à cv_training_anonymized.jsonl.")
+
+    anon_ids = {r["cv_id"] for r in anon}
+    rag_cv_ids = {r.get("source_cv_id") for r in rag}
+    require(rag_cv_ids == anon_ids, "Les chunks RAG ne couvrent pas exactement les CV anonymisés.")
 
     print("Validation OK")
     for key, value in counts.items():

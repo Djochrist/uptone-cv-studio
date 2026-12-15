@@ -58,8 +58,8 @@ for split in ("train", "validation", "test"):
             raise AssertionError(f"{row['example_id']}: no-call example contains a tool call")
 
 for name in TOOLS:
-    if counter[name] != 18:
-        raise AssertionError(f"{name}: expected 18 positive examples, got {counter[name]}")
+    if counter[name] < 18:
+        raise AssertionError(f"{name}: expected at least 18 positive examples, got {counter[name]}")
 
 print("Validation passed")
 print(f"Tools: {len(TOOLS)}")

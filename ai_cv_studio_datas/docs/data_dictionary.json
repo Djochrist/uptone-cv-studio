@@ -20,7 +20,7 @@
     "data/cv_training_anonymized.jsonl": {
       "purpose": "Copie structurée sans champs d'identité directe destinée à la préparation ML et à l'analyse.",
       "privacy": "Réduite en données personnelles directes, mais le contenu professionnel peut rester singulier. Revoir les droits et le risque de ré-identification avant tout partage.",
-      "record_count": 3795,
+      "record_count": 5000,
       "fields": {
         "cv_id": "Identifiant interne pseudonyme, non public si une correspondance privée est conservée.",
         "profession": "Titre ou objectif professionnel.",
@@ -46,7 +46,7 @@
     },
     "data/rag/cv_rag_documents.jsonl": {
       "purpose": "Fragments de référence professionnelle pour indexation vectorielle/RAG.",
-      "record_count": 35730,
+      "record_count": 47259,
       "fields": {
         "document_id": "Identifiant unique du fragment.",
         "source_cv_id": "Identifiant interne du CV d'origine.",
@@ -56,7 +56,7 @@
         "content": "Texte de référence à vectoriser et récupérer.",
         "contains_personal_contact_data": "Indicateur de présence de données de contact directes."
       },
-      "important": "Ces documents ne sont pas encore vectorisés; les embeddings et l'index pgvector restent à construire."
+      "important": "Recherche lexicale BM25 déjà disponible côté backend via /v1/rag/search ; un index sémantique pgvector reste une amélioration future."
     },
     "data/interview/question_bank.jsonl": {
       "purpose": "Banque initiale de questions produit, organisée par champs à collecter.",

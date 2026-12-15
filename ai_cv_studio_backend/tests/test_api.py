@@ -267,3 +267,247 @@ def test_export_rejects_preview_when_draft_changed():
         f"/v1/previews/{preview_ref}/approve-export", headers=AUTH
     )
     assert approval.status_code == 409
+
+
+def test_patch_draft_rejects_invalid_types_instead_of_corrupting_draft():
+    before = client.get("/v1/cv/draft", headers=AUTH).json()["cv"]
+    response = client.patch(
+        "/v1/cv/draft",
+        headers=AUTH,
+        json={"patch": {"candidate_facts": "pas un objet", "experiences": "abc"}},
+    )
+    assert response.status_code == 422
+    after = client.get("/v1/cv/draft", headers=AUTH).json()["cv"]
+    assert after["candidate_facts"] == before["candidate_facts"]
+    assert after["experiences"] == before["experiences"]
+    assert execute("preview_cv", {
+        "template_id": "classique", "preview_device": "print", "include_photo": False
+    }).status_code == 200
+
+
+def test_production_config_rejects_demo_auth():
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    backend_root = Path(__file__).resolve().parents[1]
+    env = os.environ.copy()
+    env.update({"APP_ENV": "production", "AUTH_MODE": "demo"})
+    result = subprocess.run(
+        [sys.executable, "-c", "import app.config"],
+        cwd=backend_root,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert "production" in result.stderr.lower()
+
+
+def test_rag_search_returns_reference_chunks():
+    response = client.get(
+        "/v1/rag/search",
+        headers=AUTH,
+        params={
+            "q": "développeur web React PostgreSQL",
+            "profession": "Jeune diplômé en développement web",
+            "section": "skills",
+            "limit": 3,
+        },
+    )
+    assert response.status_code == 200
+    results = response.json()["results"]
+    assert results
+    assert all(item["section"] == "skills" for item in results)
+
+
+def _upload_photo(rgb):
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.new("RGB", (320, 420), rgb).save(buf, format="JPEG")
+    uploaded = client.post(
+        "/v1/assets/photo",
+        headers=AUTH,
+        files={"file": ("portrait-test.jpg", buf.getvalue(), "image/jpeg")},
+    )
+    assert uploaded.status_code == 200
+    return uploaded.json()["asset_id"]
+
+
+def _attach_photo():
+    args = {"placement": "top_right", "shape": "square"}
+    assert confirm("attach_latest_profile_photo", args).status_code == 200
+    attached = execute("attach_latest_profile_photo", args)
+    assert attached.status_code == 200
+    return attached.json()["result"]["photo_asset_id"]
+
+
+def test_attach_confirmation_is_bound_to_asset_seen_at_confirmation():
+    _upload_photo((120, 80, 60))
+    first_asset = _attach_photo()
+
+    _upload_photo((40, 100, 160))
+    args = {"placement": "top_left", "shape": "rounded"}
+    assert confirm("attach_latest_profile_photo", args).status_code == 200
+
+    # A newer photo arrives after confirmation: the old confirmation must not silently target it.
+    third_asset = _upload_photo((90, 30, 30))
+    stale = execute("attach_latest_profile_photo", args)
+    assert stale.status_code == 409
+    draft = client.get("/v1/cv/draft", headers=AUTH).json()["cv"]
+    assert draft["photo_asset_id"] == first_asset
+    assert draft["photo_asset_id"] != third_asset
+
+
+def test_crop_confirmation_is_bound_to_attached_asset():
+    _upload_photo((120, 80, 60))
+    first_asset = _attach_photo()
+
+    crop_args = {"crop_preset": "square", "focal_point": "center", "user_approved": True}
+    assert confirm("crop_profile_photo", crop_args).status_code == 200
+
+    _upload_photo((40, 100, 160))
+    second_asset = _attach_photo()
+    assert second_asset != first_asset
+
+    stale = execute("crop_profile_photo", crop_args)
+    assert stale.status_code == 409
+    draft = client.get("/v1/cv/draft", headers=AUTH).json()["cv"]
+    assert draft["photo_asset_id"] == second_asset
+
+
+def _rich_cv_for_layout():
+    from app.cv_schema import new_cv
+
+    cv = new_cv("cv-layout-test")
+    cv["candidate_facts"] = {
+        "full_name": "Testeur Exemple",
+        "headline": "Développeur web",
+        "location": "Dakar",
+        "contact": {"email": "test@example.com", "phone": "+221 770000000"},
+    }
+    cv["target_role"] = "Développeur web"
+    cv["professional_summary"] = "Profil de test pour vérifier la mise en page des modèles Uptone."
+    cv["skills"] = [{"name": "PythonTestSkill", "evidence_status": "self_reported"}]
+    cv["experiences"] = [{
+        "title": "Développeur test", "context": "UPTONEXP", "period": "2025",
+        "personal_contribution": ["Réalisé une mission de test"],
+        "tools_confirmed": [], "outcomes_confirmed": [],
+        "candidate_confirmed": True, "status": "completed", "type": "employment",
+    }]
+    cv["education"] = [{"qualification": "Licence test", "institution": "Université test", "period": "2024"}]
+    cv["languages"] = [{"name": "Français", "level": "courant"}]
+    cv["certifications"] = [{"name": "CertificationTest"}]
+    return cv
+
+
+def _pdf_fragments(path):
+    pytest = __import__("pytest")
+    pypdf = pytest.importorskip("pypdf")
+    fragments = []
+
+    def visitor(text, cm, tm, font, size):
+        if text.strip():
+            x = tm[4] * cm[0] + tm[5] * cm[2] + cm[4]
+            y = tm[4] * cm[1] + tm[5] * cm[3] + cm[5]
+            fragments.append((text, x, y))
+
+    for page in pypdf.PdfReader(str(path)).pages:
+        page.extract_text(visitor_text=visitor)
+    return fragments
+
+
+def _fragment_x(fragments, term):
+    matches = [x for text, x, _y in fragments if term.lower() in text.lower()]
+    assert matches, f"Fragment introuvable : {term}"
+    return matches[0]
+
+
+def test_all_layout_templates_render_a_pdf(tmp_path):
+    from app.pdf_renderer import render_cv_pdf
+
+    for template in ("classique", "colonne_titres", "barre_gauche", "barre_droite", "bandeau", "chronologie", "encadre", "lisere"):
+        path = tmp_path / f"{template}.pdf"
+        render_cv_pdf(_rich_cv_for_layout(), path, template_id=template)
+        assert path.read_bytes()[:4] == b"%PDF"
+
+
+def test_right_sidebar_template_places_contact_in_sidebar(tmp_path):
+    from app.pdf_renderer import render_cv_pdf
+
+    path = tmp_path / "barre_droite.pdf"
+    render_cv_pdf(_rich_cv_for_layout(), path, template_id="barre_droite")
+    fragments = _pdf_fragments(path)
+    assert _fragment_x(fragments, "test@example.com") > 420
+
+
+def test_column_titles_template_places_content_in_right_column(tmp_path):
+    from app.pdf_renderer import render_cv_pdf
+
+    path = tmp_path / "colonne_titres.pdf"
+    render_cv_pdf(_rich_cv_for_layout(), path, template_id="colonne_titres")
+    fragments = _pdf_fragments(path)
+    assert _fragment_x(fragments, "Compétences") < 176
+    assert _fragment_x(fragments, "PythonTestSkill") >= 165
+
+
+def test_confirmation_cannot_be_consumed_twice_concurrently(monkeypatch):
+    import threading
+    from uuid import uuid4
+
+    from fastapi import HTTPException
+    from sqlalchemy.orm import Session
+
+    from app.database import SessionLocal
+    from app.tool_service import _consume_confirmation, create_confirmation
+
+    args = {
+        "type": "academic_project",
+        "title": f"Confirmation atomique {uuid4().hex}",
+        "context": "Test de concurrence",
+        "period": "2025",
+        "personal_contribution": ["Vérification atomique"],
+        "candidate_confirmed": True,
+    }
+    db = SessionLocal()
+    try:
+        create_confirmation(db, "local-demo-user", "add_cv_experience", args)
+    finally:
+        db.close()
+
+    barrier = threading.Barrier(2)
+    original_scalar = Session.scalar
+
+    def patched_scalar(self, *a, **kw):
+        result = original_scalar(self, *a, **kw)
+        if result is not None and result.__class__.__name__ == "Confirmation":
+            try:
+                barrier.wait(timeout=3)
+            except threading.BrokenBarrierError:
+                pass
+        return result
+
+    monkeypatch.setattr(Session, "scalar", patched_scalar)
+    results = []
+
+    def worker():
+        session = SessionLocal()
+        try:
+            _consume_confirmation(session, "local-demo-user", "add_cv_experience", args)
+            results.append("ok")
+        except HTTPException as exc:
+            results.append(str(exc.status_code))
+        finally:
+            session.close()
+
+    threads = [threading.Thread(target=worker), threading.Thread(target=worker)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=15)
+
+    assert sorted(results) == ["409", "ok"]
