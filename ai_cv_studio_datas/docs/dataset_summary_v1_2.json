@@ -1,0 +1,19 @@
+{
+  "dataset": "AI CV Studio",
+  "version": "1.2.0",
+  "base": "v1.1.0 corpus retained; existing PDF/RAG reference corpus is not rebuilt",
+  "new_tool_agent": {
+    "tools": 23,
+    "positive_tool_calls": 414,
+    "no_call_safety_examples": 24,
+    "multi_step_workflows": 10,
+    "sft_records": {
+      "train": 301,
+      "validation": 73,
+      "test": 74
+    },
+    "total_sft_records": 448
+  },
+  "excluded": "search_cv_reference (PDF RAG search)",
+  "important": "Tool schemas and SFT examples are not an operational backend. The functions must be implemented and secured."
+}

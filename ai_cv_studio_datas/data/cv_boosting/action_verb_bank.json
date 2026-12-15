@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "principle": "Choisir le verbe qui décrit exactement l'action réalisée; ne pas utiliser un verbe hiérarchiquement plus fort que le rôle réel.",
+  "verbs": {
+    "creation": [
+      "Conçu",
+      "Créé",
+      "Élaboré",
+      "Développé",
+      "Réalisé",
+      "Mis en place"
+    ],
+    "analysis": [
+      "Analysé",
+      "Examiné",
+      "Comparé",
+      "Interprété",
+      "Évalué",
+      "Synthétisé"
+    ],
+    "organization": [
+      "Organisé",
+      "Structuré",
+      "Classé",
+      "Planifié",
+      "Coordonné",
+      "Centralisé"
+    ],
+    "operations": [
+      "Préparé",
+      "Traité",
+      "Vérifié",
+      "Suivi",
+      "Mis à jour",
+      "Contrôlé"
+    ],
+    "collaboration": [
+      "Collaboré",
+      "Contribué",
+      "Appuyé",
+      "Facilité",
+      "Présenté",
+      "Documenté"
+    ],
+    "technical": [
+      "Configuré",
+      "Testé",
+      "Débogué",
+      "Intégré",
+      "Automatisé",
+      "Optimisé"
+    ],
+    "communication": [
+      "Rédigé",
+      "Expliqué",
+      "Communiqué",
+      "Traduit",
+      "Accueilli",
+      "Conseillé"
+    ]
+  },
+  "cautions": [
+    "« Dirigé », « piloté », « supervisé » ou « géré » exigent une responsabilité réelle confirmée.",
+    "« Automatisé » exige qu'une automatisation ait effectivement été créée.",
+    "« Optimisé » exige une amélioration identifiable; ne pas inventer de mesure.",
+    "« Expert » et « maîtrise avancée » ne sont pas des verbes d'action et exigent une preuve adaptée.",
+    "Pour un travail d'équipe, préférer « contribué à » ou décrire la tâche personnelle.",
+    "Pour un projet académique, conserver un libellé académique ou de projet."
+  ]
+}

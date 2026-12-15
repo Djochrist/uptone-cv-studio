@@ -1,0 +1,9 @@
+EXPORT D'ENTRAÎNEMENT — AI CV STUDIO
+
+Ce paquet contient les données structurées sans le référentiel maître privé
+(data/cv_master_private.jsonl), qui contient les noms, coordonnées et lieux.
+Le référentiel maître doit rester dans un espace de stockage à accès restreint.
+
+Attention : l'absence de coordonnées directes ne rend pas automatiquement les
+contenus professionnels libres de droits ou irré-identifiables. Vérifier les
+autorisations et les obligations applicables avant toute diffusion.

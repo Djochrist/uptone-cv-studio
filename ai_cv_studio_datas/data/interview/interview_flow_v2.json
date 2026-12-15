@@ -1,0 +1,152 @@
+{
+  "schema_version": "2.0.0",
+  "principle": "Chercher les expériences pertinentes au sens large, et non uniquement l'emploi salarié.",
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Ciblage",
+      "collect": [
+        "target_role",
+        "cv_language",
+        "seniority"
+      ],
+      "rule": "Comprendre le poste visé avant de choisir les questions."
+    },
+    {
+      "stage": 2,
+      "name": "Formation",
+      "collect": [
+        "education",
+        "institution_if_disclosed",
+        "period",
+        "relevant_coursework"
+      ],
+      "rule": "Ne pas présenter une formation ou certification non confirmée."
+    },
+    {
+      "stage": 3,
+      "name": "Expériences formelles",
+      "collect": [
+        "employment",
+        "internship",
+        "freelance_or_contract"
+      ],
+      "rule": "Demander les tâches réellement effectuées, le rôle personnel, la période et les résultats vérifiables."
+    },
+    {
+      "stage": 4,
+      "name": "Découverte élargie",
+      "collect": [
+        "academic_project",
+        "practical_lab",
+        "thesis_research",
+        "personal_project",
+        "volunteering",
+        "student_leadership",
+        "peer_tutoring",
+        "informal_family_activity",
+        "independent_mission",
+        "competition",
+        "open_source",
+        "content_creation",
+        "extracurricular_activity"
+      ],
+      "rule": "Si aucun emploi ou stage n'est déclaré, explorer progressivement ces catégories sans présumer que le candidat les a vécues."
+    },
+    {
+      "stage": 5,
+      "name": "Approfondissement",
+      "collect": [
+        "context",
+        "personal_contribution",
+        "tasks",
+        "tools",
+        "period",
+        "deliverables",
+        "outcomes",
+        "evidence"
+      ],
+      "rule": "Pour chaque activité identifiée, séparer la contribution individuelle de celle de l'équipe et distinguer les faits confirmés des éléments à préciser."
+    },
+    {
+      "stage": 6,
+      "name": "Valorisation",
+      "collect": [
+        "action_verb",
+        "relevance_to_target_role",
+        "measurable_or_qualitative_outcome"
+      ],
+      "rule": "Rendre la formulation précise et attractive; ne pas fabriquer de chiffres ou de responsabilités."
+    },
+    {
+      "stage": 7,
+      "name": "Propositions",
+      "collect": [
+        "memory_prompts",
+        "conditional_skill_suggestions",
+        "portfolio_project_plan"
+      ],
+      "rule": "Les suggestions sont des pistes à confirmer. Les projets futurs ne sont jamais présentés comme des expériences réalisées."
+    },
+    {
+      "stage": 8,
+      "name": "Vérification",
+      "collect": [
+        "candidate_confirmation",
+        "source_or_evidence_if_available"
+      ],
+      "rule": "Avant insertion, faire confirmer le résumé factuel par le candidat."
+    },
+    {
+      "stage": 9,
+      "name": "Construction et export",
+      "collect": [
+        "sections",
+        "template",
+        "photo_permission",
+        "final_review"
+      ],
+      "rule": "Demander l'accord avant les actions sensibles et avant l'export final."
+    }
+  ],
+  "experience_types": [
+    "employment",
+    "internship",
+    "academic_project",
+    "practical_lab",
+    "thesis_research",
+    "personal_project",
+    "volunteering",
+    "student_leadership",
+    "peer_tutoring",
+    "informal_family_activity",
+    "independent_mission",
+    "competition",
+    "open_source",
+    "informal_service",
+    "content_creation",
+    "extracurricular_activity"
+  ],
+  "decision_rules": [
+    "L'absence d'emploi salarié ne signifie pas automatiquement absence d'expérience.",
+    "Si le candidat répond qu'il n'a rien fait, tester quelques catégories adaptées au poste, une par une.",
+    "Ne pas insister indéfiniment si le candidat confirme n'avoir aucune activité pertinente.",
+    "Ne jamais créer un poste, un stage, une mission, un diplôme, une certification ou un résultat inexistant.",
+    "Si rien n'est identifié, proposer un plan d'action concret pour créer une première réalisation future.",
+    "Marquer les projets inachevés comme in_progress et les exercices guidés comme exercices pratiques ou apprentissage.",
+    "Ne pas présenter une idée de projet comme un projet réalisé.",
+    "Pour les travaux d'équipe, décrire uniquement la contribution individuelle confirmée.",
+    "Les chiffres, pourcentages et volumes ne sont utilisés que s'ils sont fournis ou vérifiables.",
+    "Un niveau de compétence doit être relié à un exemple d'utilisation ou explicitement rester auto-déclaré.",
+    "Ne pas exposer les données personnelles d'autres CV retrouvés par le RAG."
+  ],
+  "candidate_state_fields": [
+    "facts_confirmed",
+    "facts_pending_confirmation",
+    "suggestions_offered",
+    "activities_rejected_or_not_relevant",
+    "missing_information",
+    "candidate_preferences",
+    "target_role"
+  ]
+}

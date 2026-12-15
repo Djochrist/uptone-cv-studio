@@ -1,0 +1,478 @@
+[
+  {
+    "name": "ask_experience_discovery_question",
+    "description": "Choisir une question de rappel ciblée pour explorer une expérience possible. Cette fonction ne crée ni ne modifie le CV.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "experience_category": {
+          "type": "string",
+          "enum": [
+            "academic_project",
+            "practical_lab",
+            "thesis_research",
+            "personal_project",
+            "volunteering",
+            "student_leadership",
+            "peer_tutoring",
+            "informal_family_activity",
+            "independent_mission",
+            "competition",
+            "open_source",
+            "informal_service",
+            "content_creation",
+            "sports_leadership",
+            "self_learning"
+          ]
+        },
+        "target_role": {
+          "type": "string"
+        },
+        "known_context": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "experience_category",
+        "target_role"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "save_candidate_fact",
+    "description": "Enregistrer dans le brouillon une information explicitement fournie par le candidat. Ne doit pas enregistrer une suggestion non confirmée.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "enum": [
+            "target_role",
+            "education",
+            "skill",
+            "language",
+            "certification",
+            "contact",
+            "experience_fact",
+            "project_fact",
+            "date",
+            "preference"
+          ]
+        },
+        "value": {
+          "type": "string"
+        },
+        "candidate_confirmed": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "field",
+        "value",
+        "candidate_confirmed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_cv_reference",
+    "description": "Rechercher dans la base RAG des exemples professionnels anonymisés et autorisés. Les résultats servent de références de style, jamais de faits à attribuer au candidat.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "profession": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string",
+          "enum": [
+            "professional_summary",
+            "skills",
+            "experience",
+            "projects",
+            "achievements",
+            "education"
+          ]
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "propose_cv_bullet",
+    "description": "Proposer une formulation plus forte à partir de faits fournis. La proposition reste en attente et n'est pas insérée automatiquement.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "source_fact": {
+          "type": "string"
+        },
+        "target_role": {
+          "type": "string"
+        },
+        "proposed_bullet": {
+          "type": "string"
+        },
+        "verification_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "suggestion_pending_confirmation"
+          ]
+        }
+      },
+      "required": [
+        "source_fact",
+        "proposed_bullet",
+        "verification_questions",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "add_cv_experience",
+    "description": "Ajouter une activité réelle au CV seulement après confirmation explicite du candidat. Le type doit préciser le contexte réel : emploi, stage, projet académique, projet personnel, bénévolat, mission indépendante, activité informelle, tutorat, concours ou contribution open source.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "employment",
+            "internship",
+            "academic_project",
+            "practical_lab",
+            "thesis_research",
+            "personal_project",
+            "volunteering",
+            "student_leadership",
+            "peer_tutoring",
+            "informal_family_activity",
+            "independent_mission",
+            "competition",
+            "open_source",
+            "informal_service",
+            "content_creation",
+            "extracurricular_activity"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "personal_contribution": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools_confirmed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outcomes_confirmed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "candidate_confirmed": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "context",
+        "personal_contribution",
+        "candidate_confirmed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "add_cv_project",
+    "description": "Ajouter un projet réellement réalisé ou explicitement marqué en cours. Une idée future ne doit pas être enregistrée comme projet achevé.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "project_status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "in_progress"
+          ]
+        },
+        "context": {
+          "type": "string"
+        },
+        "personal_contribution": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools_confirmed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deliverables_confirmed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "candidate_confirmed": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "title",
+        "project_status",
+        "context",
+        "personal_contribution",
+        "candidate_confirmed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_portfolio_action_plan",
+    "description": "Créer un plan d'action pour réaliser un projet portfolio futur. Ce plan ne doit pas être ajouté comme expérience accomplie au CV.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_role": {
+          "type": "string"
+        },
+        "project_idea": {
+          "type": "string"
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "target_role",
+        "project_idea",
+        "deliverables",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "update_cv_section",
+    "description": "Mettre à jour une section du CV avec un contenu déjà confirmé par le candidat.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "section": {
+          "type": "string",
+          "enum": [
+            "professional_summary",
+            "skills",
+            "experience",
+            "projects",
+            "education",
+            "certifications",
+            "languages",
+            "volunteering",
+            "interests"
+          ]
+        },
+        "content": {
+          "type": "string"
+        },
+        "candidate_approved": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "section",
+        "content",
+        "candidate_approved"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "reorder_cv_sections",
+    "description": "Modifier l'ordre des sections du brouillon du CV.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "section_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "section_order"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_cv_template",
+    "description": "Appliquer un modèle graphique existant au brouillon.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "enum": [
+            "classique",
+            "colonne_titres",
+            "barre_gauche",
+            "barre_droite",
+            "bandeau",
+            "chronologie",
+            "encadre",
+            "lisere"
+          ]
+        }
+      },
+      "required": [
+        "template_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "attach_latest_profile_photo",
+    "description": "Insérer la dernière photo importée par l'utilisateur et validée pour ce CV. Le backend récupère l'identifiant sécurisé de l'asset; le modèle ne fabrique jamais d'identifiant de fichier.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "placement": {
+          "type": "string",
+          "enum": [
+            "top_left",
+            "top_right",
+            "sidebar"
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "rounded"
+          ]
+        }
+      },
+      "required": [
+        "placement",
+        "shape"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "export_cv_pdf",
+    "description": "Exporter le CV en PDF après validation explicite du contenu final par l'utilisateur.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "template_id": {
+          "type": "string"
+        },
+        "confirmed_by_user": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "template_id",
+        "confirmed_by_user"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ask_quality_evidence_question",
+    "description": "Demander un exemple concret pour vérifier une qualité comportementale. Ne crée ni compétence ni expérience.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "quality": {
+          "type": "string",
+          "enum": [
+            "organization",
+            "problem_solving",
+            "teamwork",
+            "communication",
+            "adaptability",
+            "attention_to_detail",
+            "autonomy",
+            "initiative",
+            "reliability",
+            "time_management",
+            "customer_orientation",
+            "coordination",
+            "perseverance",
+            "conflict_resolution",
+            "learning_agility"
+          ]
+        },
+        "target_role": {
+          "type": "string"
+        },
+        "known_context": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "quality",
+        "target_role"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

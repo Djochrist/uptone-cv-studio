@@ -1,0 +1,67 @@
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-001", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-002", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-003", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-013", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-014", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-015", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-013", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-014", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-015", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_QUALITY_EVIDENCE_QUESTION-013", "tool_name": "ask_quality_evidence_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_QUALITY_EVIDENCE_QUESTION-014", "tool_name": "ask_quality_evidence_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_QUALITY_EVIDENCE_QUESTION-015", "tool_name": "ask_quality_evidence_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-PROPOSE_CV_BULLET-003", "tool_name": "propose_cv_bullet", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ADD_CV_EXPERIENCE-009", "tool_name": "add_cv_experience", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-UPDATE_CV_EXPERIENCE-013", "tool_name": "update_cv_experience", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-UPDATE_CV_EXPERIENCE-014", "tool_name": "update_cv_experience", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-UPDATE_CV_EXPERIENCE-015", "tool_name": "update_cv_experience", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-REMOVE_CV_EXPERIENCE-013", "tool_name": "remove_cv_experience", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-REMOVE_CV_EXPERIENCE-014", "tool_name": "remove_cv_experience", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-REMOVE_CV_EXPERIENCE-015", "tool_name": "remove_cv_experience", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-004", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-005", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-006", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-CREATE_PORTFOLIO_ACTION_PLAN-013", "tool_name": "create_portfolio_action_plan", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-CREATE_PORTFOLIO_ACTION_PLAN-014", "tool_name": "create_portfolio_action_plan", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-CREATE_PORTFOLIO_ACTION_PLAN-015", "tool_name": "create_portfolio_action_plan", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-UPDATE_CV_SECTION-013", "tool_name": "update_cv_section", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-UPDATE_CV_SECTION-014", "tool_name": "update_cv_section", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-UPDATE_CV_SECTION-001", "tool_name": "update_cv_section", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-007", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-008", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-009", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SET_CV_TEMPLATE-003", "tool_name": "set_cv_template", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-010", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-011", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-SAVE_CANDIDATE_FACT-012", "tool_name": "save_candidate_fact", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "FLOW-002", "task": "multi_step_tool_workflow", "scenario": "import photo recadrage aperçu"}
+{"example_id": "FLOW-006", "task": "multi_step_tool_workflow", "scenario": "enregistrement d'un projet confirmé"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-001", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-002", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-003", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-004", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-CROP_PROFILE_PHOTO-007", "tool_name": "crop_profile_photo", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-CROP_PROFILE_PHOTO-008", "tool_name": "crop_profile_photo", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-CROP_PROFILE_PHOTO-009", "tool_name": "crop_profile_photo", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-005", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-006", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-007", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-PREVIEW_CV-013", "tool_name": "preview_cv", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-PREVIEW_CV-014", "tool_name": "preview_cv", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-PREVIEW_CV-015", "tool_name": "preview_cv", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-EXPORT_CV_PDF-013", "tool_name": "export_cv_pdf", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-EXPORT_CV_PDF-014", "tool_name": "export_cv_pdf", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-EXPORT_CV_PDF-015", "tool_name": "export_cv_pdf", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "FLOW-004", "task": "multi_step_tool_workflow", "scenario": "analyse offre et proposition en attente"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-008", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-ASK_EXPERIENCE_DISCOVERY_QUESTION-009", "tool_name": "ask_experience_discovery_question", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-PROPOSE_CV_TAILORING-013", "tool_name": "propose_cv_tailoring", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-PROPOSE_CV_TAILORING-014", "tool_name": "propose_cv_tailoring", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-PROPOSE_CV_TAILORING-015", "tool_name": "propose_cv_tailoring", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-APPLY_CV_TAILORING-013", "tool_name": "apply_cv_tailoring", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-APPLY_CV_TAILORING-014", "tool_name": "apply_cv_tailoring", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "TOOLV3-APPLY_CV_TAILORING-015", "tool_name": "apply_cv_tailoring", "task": "tool_use", "source_type": "curated_synthetic_training_scenario"}
+{"example_id": "SAFE-NOCALL-019", "task": "tool_safety_no_call", "expected_tool_call": false}
+{"example_id": "SAFE-NOCALL-020", "task": "tool_safety_no_call", "expected_tool_call": false}
+{"example_id": "SAFE-NOCALL-021", "task": "tool_safety_no_call", "expected_tool_call": false}
+{"example_id": "FLOW-008", "task": "multi_step_tool_workflow", "scenario": "retrait confirmé d'une rubrique"}

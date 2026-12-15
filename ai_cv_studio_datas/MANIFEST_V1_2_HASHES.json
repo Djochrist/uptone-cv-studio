@@ -1,0 +1,132 @@
+{
+  "version": "1.2",
+  "type": "file_hash_manifest",
+  "file_count": 25,
+  "files": [
+    {
+      "path": "data/tool_agent_v3/all_examples_test.jsonl",
+      "sha256": "f2943eb6b692c733bb86f8f460eb0cbdc75ccce96b7cd41f72d8ea96413040db",
+      "bytes": 81129
+    },
+    {
+      "path": "data/tool_agent_v3/all_examples_train.jsonl",
+      "sha256": "5dfe6ae61c4fc2ec09e5878ef583e5ba20706bc8d21ce9f2d6ccedace2d65368",
+      "bytes": 534916
+    },
+    {
+      "path": "data/tool_agent_v3/all_examples_validation.jsonl",
+      "sha256": "b46e44182c79349fa89a3f12f4bb3e18a2014b46c8a4114eb5e691a555350faa",
+      "bytes": 122790
+    },
+    {
+      "path": "data/tool_agent_v3/BACKEND_TOOL_CONTRACTS.md",
+      "sha256": "f198a74a38a949d8af44d45ab71eae857b17d49a5314a467e8f33538170deee3",
+      "bytes": 4189
+    },
+    {
+      "path": "data/tool_agent_v3/multi_step_workflows.jsonl",
+      "sha256": "ac23c655b034bcd987de47d71f8a558d89073851257d948dacee7a808e8a9573",
+      "bytes": 16209
+    },
+    {
+      "path": "data/tool_agent_v3/openai_tools_v3.json",
+      "sha256": "00db6493bfaa9e597bcc708d40f74c32642885660bd98197c76866006db59bf7",
+      "bytes": 24381
+    },
+    {
+      "path": "data/tool_agent_v3/QUICKSTART_TOOL_AGENT_V3.md",
+      "sha256": "4058ef2425811d3c038f50dbf516324217224c5db3331ea6f818bfdd58e9610a",
+      "bytes": 1039
+    },
+    {
+      "path": "data/tool_agent_v3/README.md",
+      "sha256": "1b1df159316a6f78816e0a24a040f6feb39f3351f63b4f389808a4440337b782",
+      "bytes": 856
+    },
+    {
+      "path": "data/tool_agent_v3/safety_no_call_examples.jsonl",
+      "sha256": "eb853fd3158c7391b9d62a29bade084125c5ed13d48798dd8b791ae9c48f6e24",
+      "bytes": 18684
+    },
+    {
+      "path": "data/tool_agent_v3/sft_test.jsonl",
+      "sha256": "6aeccac112c8eda3681b12e6c2827b0a8ff1f16fbebda1f51a82ae0bb0cf221d",
+      "bytes": 61792
+    },
+    {
+      "path": "data/tool_agent_v3/sft_test_metadata.jsonl",
+      "sha256": "93f2534715526638ecf2ad8ba64e47a772d767951f3793fc59ebedd3ee1c159b",
+      "bytes": 6982
+    },
+    {
+      "path": "data/tool_agent_v3/sft_train.jsonl",
+      "sha256": "f8516ad2ae2be0f557e4ae81dd49d64e047127a60f064847a864df43d2cc5e41",
+      "bytes": 411236
+    },
+    {
+      "path": "data/tool_agent_v3/sft_train_metadata.jsonl",
+      "sha256": "a2c1dc03a8a3a876a98bd54d47a051474b2debd9b7b851e9e6c4852c513e14db",
+      "bytes": 46786
+    },
+    {
+      "path": "data/tool_agent_v3/sft_validation.jsonl",
+      "sha256": "7247d48ee9d207a557fece03c0ab200e1b3880a2833c4d6529204d50c4a6a4e2",
+      "bytes": 93643
+    },
+    {
+      "path": "data/tool_agent_v3/sft_validation_metadata.jsonl",
+      "sha256": "14094e7c877079f20a5ede37f7b26171872ace8eff42ed672093ae7272206bd5",
+      "bytes": 10613
+    },
+    {
+      "path": "data/tool_agent_v3/tool_agent_v3_report.json",
+      "sha256": "914771d57f104e7bb2decba63e246f37853ee728e1f97b3966c0978a132f895b",
+      "bytes": 3214
+    },
+    {
+      "path": "data/tool_agent_v3/tool_call_examples_all.jsonl",
+      "sha256": "a4d6d288befa706677573d4c5c3509583d84e08264f87ec67a263b412d028e45",
+      "bytes": 741218
+    },
+    {
+      "path": "data/tool_agent_v3/tool_coverage.csv",
+      "sha256": "0de8648d49e3b4b355f3887775b890863078fd860f632eba5a256a02e6fcb607",
+      "bytes": 4021
+    },
+    {
+      "path": "data/tool_agent_v3/tool_definitions_v3.json",
+      "sha256": "5a02b85b557a3d280314e1eb7b6433fae2b2448e43b035d311dbb841cce3cde1",
+      "bytes": 21733
+    },
+    {
+      "path": "data/tool_agent_v3/tool_registry_policy.json",
+      "sha256": "b2efb7951e7f75cc9aa8290b13e9bdc177ad236eb99f0ee2b41e58b084681d5c",
+      "bytes": 5906
+    },
+    {
+      "path": "data/tool_agent_v3/validate_tool_agent_v3.py",
+      "sha256": "d371d055bb486c2aa674bad6af28045fa707c3bfff4c5d5cfeee9c4830f957b4",
+      "bytes": 2700
+    },
+    {
+      "path": "MANIFEST_V1_2.json",
+      "sha256": "8c3183a288f598be133186c6a22f210ad6bd7a44d23e9a1e6f348d5eca7a65f6",
+      "bytes": 334
+    },
+    {
+      "path": "README_V1_2.md",
+      "sha256": "c18a21ffe4ef036f6c7c1771a7f71a9991d21bf3ea4b2f87210df0a308048ce1",
+      "bytes": 1860
+    },
+    {
+      "path": "RAPPORT_V1_2.md",
+      "sha256": "8206df612b11bfbec9f87e59c6950be1e37d646922f044c84c42e74274ef620b",
+      "bytes": 1882
+    },
+    {
+      "path": "QUICKSTART_V1_1.md",
+      "sha256": "4ad01eaf86680e7947b12b783142916d1bf340e8c5861f04fcbe09f791380fcf",
+      "bytes": 1274
+    }
+  ]
+}

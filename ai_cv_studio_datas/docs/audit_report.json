@@ -1,0 +1,91 @@
+{
+  "dataset_name": "AI CV Studio — Corpus de références professionnelles",
+  "version": "1.0.0",
+  "created_date": "2026-12-15",
+  "source_policy": "Les exemples fournis sont traités comme références professionnelles, conformément à la consigne du propriétaire du projet. Ce rapport ne prétend pas vérifier indépendamment l'authenticité de chaque parcours.",
+  "source_archive_status": {
+    "main_archive": "Archive externe tronquée : trois lots internes complets et un quatrième lot partiellement récupérable.",
+    "pdfs_recovered": 3795,
+    "recovery_note": "3 000 PDF récupérés dans les trois premiers lots et 795 PDF complets récupérés dans le quatrième avant une entrée PDF tronquée.",
+    "missing_or_unreadable": "Le lot ne permet pas de confirmer la présence des CV ultérieurs; les documents non récupérés ne sont pas comptés.",
+    "supplementary_pdfs": 2,
+    "supplementary_duplicate_policy": "Les deux PDF supplémentaires sont des doublons exacts de CV déjà présents; ils sont répertoriés dans docs/supplementary_duplicates.csv et exclus du comptage."
+  },
+  "corpus": {
+    "pdf_count_recovered": 3795,
+    "unique_source_pdf_sha256": 3795,
+    "languages": {
+      "fr": 3795
+    },
+    "page_counts": {
+      "2": 1916,
+      "3": 1174,
+      "4": 705
+    },
+    "template_variants": {
+      "classique_photo": 251,
+      "colonne_titres_photo": 252,
+      "barre_gauche": 230,
+      "barre_droite": 232,
+      "bandeau_photo": 241,
+      "chronologie_photo": 236,
+      "encadre_photo": 258,
+      "lisere": 248,
+      "classique": 224,
+      "encadre": 216,
+      "lisere_photo": 226,
+      "barre_droite_photo": 242,
+      "bandeau": 233,
+      "chronologie": 239,
+      "barre_gauche_photo": 245,
+      "colonne_titres": 222
+    },
+    "template_variant_count": 16,
+    "layout_types": {
+      "single": 2830,
+      "left_sidebar": 491,
+      "right_sidebar": 474
+    },
+    "photo_variant_count": 1951,
+    "professional_title_count": 86,
+    "experience_entry_counts": {
+      "2": 1629,
+      "3": 2166
+    },
+    "all_records_have_summary": true,
+    "all_records_have_skills": true,
+    "all_records_have_experience": true,
+    "all_records_have_education": true
+  },
+  "derived_assets": {
+    "master_private_records": 3795,
+    "anonymized_records": 3795,
+    "sft_professional_summary": {
+      "train": 3006,
+      "validation": 403,
+      "test": 386
+    },
+    "rag_chunks": 35730,
+    "interview_questions": 21,
+    "tool_definitions": 10,
+    "tool_use_seed_scenarios": 8
+  },
+  "split_policy": {
+    "strategy": "Train/validation/test répartis par groupe normalisé nom + intitulé professionnel pour limiter la présence d'un même profil dans plusieurs splits.",
+    "groups": 3723,
+    "train": 3006,
+    "validation": 403,
+    "test": 386,
+    "note": "Les exemples sont marqués requires_human_review=true et doivent être relus avant entraînement de production."
+  },
+  "limitations": [
+    "Le corpus source accessible ne contient pas 5 000 PDF exploitables : 3 795 PDF ont été récupérés de l'archive fournie; la dernière archive est tronquée.",
+    "Les CV d'origine sont traités comme références professionnelles selon la consigne du projet; leur authenticité individuelle et les droits d'utilisation ne sont pas vérifiés par ce pipeline.",
+    "Le dataset SFT généré enseigne une seule tâche initiale : la rédaction d'un résumé professionnel à partir de faits issus d'un CV. Il n'entraîne pas encore l'entretien conversationnel complet.",
+    "La banque de questions et le flux d'entretien sont des spécifications produit, pas des conversations historiques.",
+    "Les définitions d'outils sont des contrats backend; les scénarios tool_use_seed sont illustratifs et explicitement exclus de l'entraînement.",
+    "Les documents RAG sont préparés mais non vectorisés; il reste à calculer les embeddings et à créer l'index vectoriel.",
+    "Les images de profil ne sont pas extraites comme assets individuels; les variantes avec photo ne constituent pas une banque de photos réutilisables.",
+    "Une revue humaine des extractions, des textes cibles et des droits d'utilisation est nécessaire avant entraînement ou mise à disposition commerciale."
+  ]
+}

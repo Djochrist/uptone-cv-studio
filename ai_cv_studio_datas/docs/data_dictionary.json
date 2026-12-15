@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "language": "fr",
+  "files": {
+    "data/cv_master_private.jsonl": {
+      "purpose": "Référentiel maître complet extrait des CV sources.",
+      "privacy": "SENSIBLE — contient des noms, e-mails, téléphones et localisations. Ne pas publier, ne pas pousser sur un dépôt Git public, accès restreint.",
+      "record_count": 3795,
+      "fields": {
+        "schema_version": "Version du schéma.",
+        "cv_id": "Identifiant stable interne, de CV00001 à CV03795.",
+        "source": "Provenance du document : nom de fichier, lot, SHA-256, nombre de pages, template détecté, variante photo, taille en octets et disposition.",
+        "language": "Langue principalement détectée dans le document.",
+        "identity": "Identité et coordonnées extraites. À conserver dans un espace privé.",
+        "sections": "Sections structurées du CV : résumé, points forts, compétences, expériences, formations, certifications, langues et autres rubriques.",
+        "raw_sections": "Texte des rubriques extrait du document source, conservé pour audit de l'extraction.",
+        "quality": "Indicateurs techniques de qualité et de complétude de l'extraction."
+      }
+    },
+    "data/cv_training_anonymized.jsonl": {
+      "purpose": "Copie structurée sans champs d'identité directe destinée à la préparation ML et à l'analyse.",
+      "privacy": "Réduite en données personnelles directes, mais le contenu professionnel peut rester singulier. Revoir les droits et le risque de ré-identification avant tout partage.",
+      "record_count": 3795,
+      "fields": {
+        "cv_id": "Identifiant interne pseudonyme, non public si une correspondance privée est conservée.",
+        "profession": "Titre ou objectif professionnel.",
+        "source": "Métadonnées techniques limitées du CV source.",
+        "sections": "Sections utiles du CV sans nom, e-mail, téléphone, établissement ni employeur.",
+        "quality": "Indicateurs d'extraction."
+      }
+    },
+    "data/cv_generation/train.jsonl": {
+      "purpose": "Exemples SFT pour la génération d'un résumé professionnel à partir de faits fournis.",
+      "record_count": 3006,
+      "format": "JSONL conversationnel avec system/user/assistant.",
+      "target": "Objet JSON contenant professional_summary.",
+      "important": "Tâche volontairement limitée à la génération du résumé professionnel. Ne pas présenter ce fichier comme un dataset complet de conversation de création de CV."
+    },
+    "data/cv_generation/validation.jsonl": {
+      "purpose": "Exemples de validation SFT, distincts du train par groupes de candidats normalisés.",
+      "record_count": 403
+    },
+    "data/cv_generation/test.jsonl": {
+      "purpose": "Évaluation finale différée; ne pas utiliser pour l'entraînement ou le réglage des hyperparamètres.",
+      "record_count": 386
+    },
+    "data/rag/cv_rag_documents.jsonl": {
+      "purpose": "Fragments de référence professionnelle pour indexation vectorielle/RAG.",
+      "record_count": 35730,
+      "fields": {
+        "document_id": "Identifiant unique du fragment.",
+        "source_cv_id": "Identifiant interne du CV d'origine.",
+        "language": "Langue du fragment.",
+        "profession": "Profession associée à la référence.",
+        "section": "Type de fragment (skills, experience, professional_summary, etc.).",
+        "content": "Texte de référence à vectoriser et récupérer.",
+        "contains_personal_contact_data": "Indicateur de présence de données de contact directes."
+      },
+      "important": "Ces documents ne sont pas encore vectorisés; les embeddings et l'index pgvector restent à construire."
+    },
+    "data/interview/question_bank.jsonl": {
+      "purpose": "Banque initiale de questions produit, organisée par champs à collecter.",
+      "record_count": 21,
+      "important": "Questions élaborées pour le produit; ce ne sont pas des conversations historiques issues des CV."
+    },
+    "data/interview/interview_flow.json": {
+      "purpose": "Parcours de collecte, règles de branchement et principes de confirmation."
+    },
+    "data/tools/tool_definitions.json": {
+      "purpose": "Contrats JSON Schema des outils que le backend pourra exposer à l'agent.",
+      "record_count": 10,
+      "important": "Les schémas définissent les intentions et les arguments; le backend doit authentifier, autoriser, valider et exécuter chaque appel."
+    },
+    "data/tools/tool_use_seed.jsonl": {
+      "purpose": "Scénarios illustratifs pour concevoir les futurs exemples tool-calling.",
+      "record_count": 8,
+      "important": "use_for_training=false. Ce fichier est un jeu de départ à valider, pas un dataset d'appels d'outils déjà observés."
+    },
+    "data/cv_source_inventory.csv": {
+      "purpose": "Inventaire des fichiers sources intégrés, sans coordonnées personnelles."
+    },
+    "data/cv_generation/metadata.csv": {
+      "purpose": "Métadonnées des exemples SFT et de leur split."
+    }
+  }
+}

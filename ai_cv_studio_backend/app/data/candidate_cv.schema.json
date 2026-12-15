@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI CV Studio Candidate CV",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "target_role",
+    "language",
+    "candidate_facts",
+    "experiences",
+    "skills",
+    "education",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "cv_id": {
+      "type": "string"
+    },
+    "target_role": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "fr",
+        "en",
+        "other"
+      ]
+    },
+    "candidate_facts": {
+      "type": "object",
+      "properties": {
+        "full_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Donnée privée fournie par le candidat."
+        },
+        "contact": {
+          "type": "object",
+          "description": "Données privées; ne pas envoyer au RAG ni au fine-tuning."
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "experiences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experience"
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/experience"
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "evidence_status"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "débutant",
+              "intermédiaire",
+              "avancé",
+              "expert",
+              null
+            ]
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "demonstrated",
+              "self_reported",
+              "pending_confirmation"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "qualification": {
+            "type": "string"
+          },
+          "institution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "in_progress",
+              "not_confirmed"
+            ]
+          }
+        }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "issuer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "credential_confirmed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level_evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "professional_summary": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "template_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "photo_asset_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Référence d'asset créée par le backend après import; jamais inventée par le modèle."
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "needs_candidate_review",
+        "candidate_approved",
+        "exported"
+      ]
+    }
+  },
+  "$defs": {
+    "experience": {
+      "type": "object",
+      "required": [
+        "type",
+        "title",
+        "context",
+        "personal_contribution",
+        "status",
+        "candidate_confirmed"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "employment",
+            "internship",
+            "academic_project",
+            "practical_lab",
+            "thesis_research",
+            "personal_project",
+            "volunteering",
+            "student_leadership",
+            "peer_tutoring",
+            "informal_family_activity",
+            "independent_mission",
+            "competition",
+            "open_source",
+            "informal_service",
+            "content_creation",
+            "extracurricular_activity",
+            "employment",
+            "internship"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        },
+        "organization": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "personal_contribution": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools_confirmed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outcomes_confirmed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "in_progress",
+            "proposed_future"
+          ]
+        },
+        "candidate_confirmed": {
+          "type": "boolean"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

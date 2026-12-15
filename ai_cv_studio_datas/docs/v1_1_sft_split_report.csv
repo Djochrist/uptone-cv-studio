@@ -1,0 +1,16 @@
+task,split,file,records
+interview,train,data/interview/sft_train.jsonl,27
+experience_discovery,train,data/experience_discovery/sft_train.jsonl,41
+quality_evidence,train,data/experience_discovery/quality_evidence_sft_train.jsonl,10
+cv_boosting,train,data/cv_boosting/sft_train.jsonl,17
+tool_agent,train,data/tool_agent/sft_train.jsonl,15
+interview,validation,data/interview/sft_validation.jsonl,5
+experience_discovery,validation,data/experience_discovery/sft_validation.jsonl,8
+quality_evidence,validation,data/experience_discovery/quality_evidence_sft_validation.jsonl,2
+cv_boosting,validation,data/cv_boosting/sft_validation.jsonl,4
+tool_agent,validation,data/tool_agent/sft_validation.jsonl,3
+interview,test,data/interview/sft_test.jsonl,5
+experience_discovery,test,data/experience_discovery/sft_test.jsonl,8
+quality_evidence,test,data/experience_discovery/quality_evidence_sft_test.jsonl,3
+cv_boosting,test,data/cv_boosting/sft_test.jsonl,4
+tool_agent,test,data/tool_agent/sft_test.jsonl,3

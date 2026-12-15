@@ -1,0 +1,186 @@
+[
+  {
+    "name": "get_candidate_profile",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "save_candidate_fact",
+    "risk_class": "write",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "ask_experience_discovery_question",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "ask_quality_evidence_question",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "propose_cv_bullet",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "add_cv_experience",
+    "risk_class": "write",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "update_cv_experience",
+    "risk_class": "write",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "remove_cv_experience",
+    "risk_class": "destructive_or_external_effect",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "add_cv_project",
+    "risk_class": "write",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "create_portfolio_action_plan",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "update_cv_section",
+    "risk_class": "write",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "remove_cv_section",
+    "risk_class": "destructive_or_external_effect",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "set_cv_template",
+    "risk_class": "write",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "reorder_cv_sections",
+    "risk_class": "write",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "request_profile_photo_upload",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "attach_latest_profile_photo",
+    "risk_class": "write",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "crop_profile_photo",
+    "risk_class": "write",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "remove_profile_photo",
+    "risk_class": "destructive_or_external_effect",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "preview_cv",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "export_cv_pdf",
+    "risk_class": "destructive_or_external_effect",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  },
+  {
+    "name": "analyze_job_offer",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "propose_cv_tailoring",
+    "risk_class": "read_only",
+    "requires_candidate_confirmation": false,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": false
+  },
+  {
+    "name": "apply_cv_tailoring",
+    "risk_class": "write",
+    "requires_candidate_confirmation": true,
+    "backend_must_authenticate_owner": true,
+    "backend_must_validate_arguments": true,
+    "backend_must_audit_side_effect": true
+  }
+]

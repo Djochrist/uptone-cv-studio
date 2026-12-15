@@ -1,0 +1,79 @@
+{
+  "version": "1.0.0",
+  "flow": [
+    {
+      "step": 1,
+      "fields": [
+        "target_role",
+        "cv_language",
+        "seniority"
+      ]
+    },
+    {
+      "step": 2,
+      "fields": [
+        "education",
+        "education_institution"
+      ]
+    },
+    {
+      "step": 3,
+      "fields": [
+        "experience_presence"
+      ],
+      "branch_if_no_experience": [
+        "projects",
+        "academic_work",
+        "volunteering"
+      ]
+    },
+    {
+      "step": 4,
+      "fields": [
+        "experience_role",
+        "experience_dates",
+        "experience_tasks",
+        "experience_results"
+      ],
+      "repeat_for_each_experience": true
+    },
+    {
+      "step": 5,
+      "fields": [
+        "skills",
+        "skills_level",
+        "certifications",
+        "languages"
+      ]
+    },
+    {
+      "step": 6,
+      "fields": [
+        "target_job_ad",
+        "contact",
+        "photo",
+        "template"
+      ],
+      "optional_fields": [
+        "target_job_ad",
+        "photo",
+        "template"
+      ]
+    },
+    {
+      "step": 7,
+      "fields": [
+        "final_review"
+      ],
+      "must_confirm_before_export": true
+    }
+  ],
+  "agent_rules": [
+    "Poser une question à la fois.",
+    "Ne pas reposer une question dont la réponse est déjà connue et validée.",
+    "Adapter les questions au profil et aux réponses précédentes.",
+    "Distinguer les faits fournis, les suggestions et les informations manquantes.",
+    "Ne jamais inventer une expérience, un diplôme, une certification, un résultat chiffré ou un niveau de compétence.",
+    "Demander confirmation avant d'insérer une photo, de supprimer une section ou d'exporter le document final."
+  ]
+}

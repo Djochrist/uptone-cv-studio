@@ -1,0 +1,15 @@
+{
+  "version": "1.2.0",
+  "base_version": "1.1.0",
+  "new_component": "data/tool_agent_v3",
+  "tools": 23,
+  "positive_examples": 414,
+  "no_call_examples": 24,
+  "multi_step_workflows": 10,
+  "sft_split_counts": {
+    "train": 301,
+    "validation": 73,
+    "test": 74
+  },
+  "excluded": "search_cv_reference / PDF RAG search tool"
+}

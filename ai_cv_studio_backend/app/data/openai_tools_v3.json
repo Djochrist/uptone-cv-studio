@@ -1,0 +1,889 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_candidate_profile",
+      "description": "Lire le brouillon du candidat actuellement authentifié. Le backend détermine le propriétaire et le CV; ne jamais accepter un identifiant de propriétaire fourni par le modèle.",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "save_candidate_fact",
+      "description": "Enregistrer une information explicitement fournie et confirmée par le candidat dans son brouillon. Ne jamais enregistrer une suggestion comme un fait.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "target_role",
+              "education",
+              "skill",
+              "language",
+              "certification",
+              "contact",
+              "experience_fact",
+              "project_fact",
+              "date",
+              "preference"
+            ]
+          },
+          "value": {
+            "type": "string"
+          },
+          "candidate_confirmed": {
+            "type": "boolean",
+            "const": true,
+            "description": "Doit être true uniquement après confirmation explicite du candidat."
+          },
+          "evidence_context": {
+            "type": "string",
+            "description": "Contexte ou phrase du candidat qui justifie cette information."
+          }
+        },
+        "required": [
+          "field",
+          "value",
+          "candidate_confirmed"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ask_experience_discovery_question",
+      "description": "Proposer une question ciblée pour découvrir une expérience professionnelle, académique, personnelle, associative ou informelle. Ne modifie pas le CV.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "experience_category": {
+            "type": "string",
+            "enum": [
+              "academic_project",
+              "practical_lab",
+              "thesis_research",
+              "personal_project",
+              "volunteering",
+              "student_leadership",
+              "peer_tutoring",
+              "informal_family_activity",
+              "independent_mission",
+              "competition",
+              "open_source",
+              "informal_service",
+              "content_creation",
+              "sports_leadership",
+              "self_learning",
+              "internship"
+            ]
+          },
+          "target_role": {
+            "type": "string"
+          },
+          "known_context": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "experience_category",
+          "target_role"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "ask_quality_evidence_question",
+      "description": "Demander un exemple concret permettant de vérifier une qualité comportementale. Ne pas ajouter un adjectif non étayé au CV.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "quality": {
+            "type": "string",
+            "enum": [
+              "organization",
+              "problem_solving",
+              "teamwork",
+              "communication",
+              "adaptability",
+              "attention_to_detail",
+              "autonomy",
+              "initiative",
+              "reliability",
+              "time_management",
+              "customer_orientation",
+              "coordination",
+              "perseverance",
+              "conflict_resolution",
+              "learning_agility"
+            ]
+          },
+          "target_role": {
+            "type": "string"
+          },
+          "known_context": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quality",
+          "target_role"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "propose_cv_bullet",
+      "description": "Proposer une formulation plus convaincante à partir d'un fait fourni. La proposition reste en attente et ne doit pas être ajoutée sans validation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source_fact": {
+            "type": "string"
+          },
+          "target_role": {
+            "type": "string"
+          },
+          "proposed_bullet": {
+            "type": "string"
+          },
+          "verification_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "suggestion_pending_confirmation"
+            ]
+          }
+        },
+        "required": [
+          "source_fact",
+          "proposed_bullet",
+          "verification_questions",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_cv_experience",
+      "description": "Ajouter une activité réelle seulement après confirmation explicite. Les projets académiques, travaux pratiques, bénévolat, tutorat et activités informelles doivent être catégorisés correctement.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "employment",
+              "internship",
+              "academic_project",
+              "practical_lab",
+              "thesis_research",
+              "personal_project",
+              "volunteering",
+              "student_leadership",
+              "peer_tutoring",
+              "informal_family_activity",
+              "independent_mission",
+              "competition",
+              "open_source",
+              "informal_service",
+              "content_creation",
+              "extracurricular_activity"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "personal_contribution": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tools_confirmed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outcomes_confirmed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_confirmed": {
+            "type": "boolean",
+            "const": true,
+            "description": "Confirmation explicite requise."
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "context",
+          "personal_contribution",
+          "candidate_confirmed"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_cv_experience",
+      "description": "Mettre à jour une expérience déjà présente dans le brouillon, à partir d'une référence renvoyée par le backend et des corrections confirmées par le candidat.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "experience_ref": {
+            "type": "string",
+            "description": "Référence opaque existante renvoyée par le backend."
+          },
+          "fields_to_update": {
+            "type": "object",
+            "description": "Champs autorisés à modifier; ne contenir que les corrections fournies ou confirmées par le candidat.",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "context": {
+                "type": "string"
+              },
+              "period": {
+                "type": "string"
+              },
+              "personal_contribution": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tools_confirmed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "outcomes_confirmed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "candidate_confirmed": {
+            "type": "boolean",
+            "const": true,
+            "description": "La correction doit avoir été confirmée."
+          }
+        },
+        "required": [
+          "experience_ref",
+          "fields_to_update",
+          "candidate_confirmed"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "remove_cv_experience",
+      "description": "Supprimer une expérience uniquement après une demande explicite et une confirmation claire. Le backend vérifie qu'elle appartient au CV courant.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "experience_ref": {
+            "type": "string",
+            "description": "Référence opaque existante."
+          },
+          "confirmed_by_user": {
+            "type": "boolean",
+            "const": true,
+            "description": "Confirmation explicite de la suppression."
+          }
+        },
+        "required": [
+          "experience_ref",
+          "confirmed_by_user"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "add_cv_project",
+      "description": "Ajouter un projet réellement réalisé ou en cours. Une idée future ne doit jamais être présentée comme terminée.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "project_status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "in_progress"
+            ]
+          },
+          "context": {
+            "type": "string"
+          },
+          "personal_contribution": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tools_confirmed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deliverables_confirmed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_confirmed": {
+            "type": "boolean",
+            "const": true,
+            "description": "Le candidat confirme les faits et le statut."
+          }
+        },
+        "required": [
+          "title",
+          "project_status",
+          "context",
+          "personal_contribution",
+          "candidate_confirmed"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_portfolio_action_plan",
+      "description": "Créer un plan pour réaliser un projet portfolio futur. Le plan ne doit pas être ajouté au CV comme expérience accomplie.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target_role": {
+            "type": "string"
+          },
+          "project_idea": {
+            "type": "string"
+          },
+          "deliverables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "target_role",
+          "project_idea",
+          "deliverables",
+          "steps"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "update_cv_section",
+      "description": "Mettre à jour le contenu d'une section du CV uniquement après validation du candidat.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": [
+              "professional_summary",
+              "skills",
+              "experience",
+              "projects",
+              "education",
+              "certifications",
+              "languages",
+              "volunteering",
+              "interests"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "candidate_approved": {
+            "type": "boolean",
+            "const": true,
+            "description": "Le candidat a approuvé ce contenu."
+          }
+        },
+        "required": [
+          "section",
+          "content",
+          "candidate_approved"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "remove_cv_section",
+      "description": "Supprimer une section facultative après confirmation explicite. Le backend protège les champs obligatoires.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string",
+            "enum": [
+              "professional_summary",
+              "skills",
+              "projects",
+              "certifications",
+              "languages",
+              "volunteering",
+              "interests"
+            ]
+          },
+          "confirmed_by_user": {
+            "type": "boolean",
+            "const": true,
+            "description": "Confirmation explicite de la suppression."
+          }
+        },
+        "required": [
+          "section",
+          "confirmed_by_user"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "set_cv_template",
+      "description": "Appliquer un modèle graphique existant au brouillon sans modifier les faits du candidat.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "enum": [
+              "classique",
+              "colonne_titres",
+              "barre_gauche",
+              "barre_droite",
+              "bandeau",
+              "chronologie",
+              "encadre",
+              "lisere"
+            ]
+          }
+        },
+        "required": [
+          "template_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "reorder_cv_sections",
+      "description": "Réorganiser les sections visibles du CV. Le backend préserve les sections obligatoires et vérifie les doublons.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "section_order": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "professional_summary",
+                "skills",
+                "experience",
+                "projects",
+                "education",
+                "certifications",
+                "languages",
+                "volunteering",
+                "interests"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "section_order"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "request_profile_photo_upload",
+      "description": "Demander à l'application mobile d'ouvrir le sélecteur de photo ou la caméra. Le fichier est choisi par l'utilisateur; le modèle ne fabrique aucun chemin ni identifiant d'asset.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "gallery",
+              "camera",
+              "file_picker"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "cv_profile_photo"
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "purpose"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "attach_latest_profile_photo",
+      "description": "Associer au CV la dernière photo réellement importée et validée. Le backend fournit l'asset; le modèle ne transmet pas d'identifiant inventé.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "placement": {
+            "type": "string",
+            "enum": [
+              "top_left",
+              "top_right",
+              "sidebar"
+            ]
+          },
+          "shape": {
+            "type": "string",
+            "enum": [
+              "circle",
+              "square",
+              "rounded"
+            ]
+          }
+        },
+        "required": [
+          "placement",
+          "shape"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "crop_profile_photo",
+      "description": "Appliquer au portrait importé un recadrage choisi ou confirmé dans l'interface. Les coordonnées exactes proviennent de l'éditeur, pas d'une supposition du modèle.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "crop_preset": {
+            "type": "string",
+            "enum": [
+              "square",
+              "portrait_4_5",
+              "circle",
+              "original"
+            ]
+          },
+          "focal_point": {
+            "type": "string",
+            "enum": [
+              "center",
+              "top",
+              "face_center"
+            ]
+          },
+          "user_approved": {
+            "type": "boolean",
+            "const": true,
+            "description": "Le candidat a validé le recadrage dans l'aperçu."
+          }
+        },
+        "required": [
+          "crop_preset",
+          "focal_point",
+          "user_approved"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "remove_profile_photo",
+      "description": "Retirer la photo du CV après confirmation explicite; le fichier source n'est pas supprimé du stockage sans action distincte.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "confirmed_by_user": {
+            "type": "boolean",
+            "const": true,
+            "description": "Le candidat confirme le retrait de la photo du CV."
+          }
+        },
+        "required": [
+          "confirmed_by_user"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "preview_cv",
+      "description": "Générer ou actualiser un aperçu du brouillon sans exporter le document final.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "enum": [
+              "classique",
+              "colonne_titres",
+              "barre_gauche",
+              "barre_droite",
+              "bandeau",
+              "chronologie",
+              "encadre",
+              "lisere"
+            ]
+          },
+          "preview_device": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "desktop",
+              "print"
+            ]
+          },
+          "include_photo": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "template_id",
+          "preview_device",
+          "include_photo"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "export_cv_pdf",
+      "description": "Exporter le CV en PDF uniquement après validation explicite de la dernière version prévisualisée. Le backend vérifie que le brouillon n'a pas changé depuis l'aperçu.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "enum": [
+              "classique",
+              "colonne_titres",
+              "barre_gauche",
+              "barre_droite",
+              "bandeau",
+              "chronologie",
+              "encadre",
+              "lisere"
+            ]
+          },
+          "preview_ref": {
+            "type": "string",
+            "description": "Référence d'aperçu renvoyée par le backend."
+          },
+          "confirmed_by_user": {
+            "type": "boolean",
+            "const": true,
+            "description": "Confirmation explicite de l'export."
+          }
+        },
+        "required": [
+          "template_id",
+          "preview_ref",
+          "confirmed_by_user"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "analyze_job_offer",
+      "description": "Analyser une offre d'emploi fournie par le candidat et extraire responsabilités, exigences et mots-clés. Ne pas inventer d'informations absentes de l'offre.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "offer_text": {
+            "type": "string"
+          },
+          "target_language": {
+            "type": "string",
+            "enum": [
+              "fr",
+              "en"
+            ]
+          },
+          "target_role": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "offer_text",
+          "target_language"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "propose_cv_tailoring",
+      "description": "Préparer des propositions d'adaptation du CV à une offre analysée. Les propositions restent en attente de validation; ne modifie pas automatiquement le CV.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "job_analysis_ref": {
+            "type": "string",
+            "description": "Référence de l'analyse renvoyée par le backend."
+          },
+          "changes_proposed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "facts_to_confirm": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_candidate_approval"
+            ]
+          }
+        },
+        "required": [
+          "job_analysis_ref",
+          "changes_proposed",
+          "facts_to_confirm",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "apply_cv_tailoring",
+      "description": "Appliquer une proposition d'adaptation après approbation explicite du candidat. Le backend vérifie la référence de proposition et les faits.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tailoring_proposal_ref": {
+            "type": "string",
+            "description": "Référence de proposition renvoyée par le backend."
+          },
+          "approved_changes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "approved_by_user": {
+            "type": "boolean",
+            "const": true,
+            "description": "Le candidat confirme les changements listés."
+          }
+        },
+        "required": [
+          "tailoring_proposal_ref",
+          "approved_changes",
+          "approved_by_user"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+]

@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "note": "Taxonomie de découverte. Une catégorie est une piste d'entretien, pas une présomption que le candidat possède cette expérience.",
+  "types": [
+    {
+      "type": "employment",
+      "label": "Emploi salarié",
+      "examples": [
+        "emploi à temps plein",
+        "emploi à temps partiel"
+      ],
+      "cv_section": "Expérience professionnelle"
+    },
+    {
+      "type": "internship",
+      "label": "Stage ou immersion",
+      "examples": [
+        "stage académique",
+        "stage professionnel",
+        "observation encadrée"
+      ],
+      "cv_section": "Stages et expériences"
+    },
+    {
+      "type": "academic_project",
+      "label": "Projet académique",
+      "examples": [
+        "projet de cours",
+        "travail de groupe",
+        "projet de fin d'études"
+      ],
+      "cv_section": "Projets académiques"
+    },
+    {
+      "type": "practical_lab",
+      "label": "Travaux pratiques",
+      "examples": [
+        "laboratoire",
+        "atelier",
+        "terrain",
+        "simulation pratique"
+      ],
+      "cv_section": "Travaux pratiques"
+    },
+    {
+      "type": "thesis_research",
+      "label": "Mémoire ou recherche",
+      "examples": [
+        "revue documentaire",
+        "questionnaire",
+        "collecte",
+        "analyse"
+      ],
+      "cv_section": "Recherche académique"
+    },
+    {
+      "type": "personal_project",
+      "label": "Projet personnel",
+      "examples": [
+        "application",
+        "portfolio",
+        "outil",
+        "site web"
+      ],
+      "cv_section": "Projets personnels"
+    },
+    {
+      "type": "volunteering",
+      "label": "Bénévolat",
+      "examples": [
+        "accueil",
+        "logistique",
+        "communication",
+        "événement"
+      ],
+      "cv_section": "Bénévolat et engagement"
+    },
+    {
+      "type": "student_leadership",
+      "label": "Responsabilité associative ou étudiante",
+      "examples": [
+        "secrétaire",
+        "trésorier",
+        "coordination",
+        "organisation"
+      ],
+      "cv_section": "Engagement et responsabilités"
+    },
+    {
+      "type": "peer_tutoring",
+      "label": "Tutorat ou entraide pédagogique",
+      "examples": [
+        "séances de révision",
+        "explication de notions",
+        "accompagnement"
+      ],
+      "cv_section": "Tutorat et activités"
+    },
+    {
+      "type": "informal_family_activity",
+      "label": "Activité familiale ou informelle",
+      "examples": [
+        "commerce familial",
+        "aide administrative",
+        "suivi de stock"
+      ],
+      "cv_section": "Autres expériences pertinentes"
+    },
+    {
+      "type": "independent_mission",
+      "label": "Mission indépendante",
+      "examples": [
+        "graphisme",
+        "traduction",
+        "réparation",
+        "rédaction"
+      ],
+      "cv_section": "Missions indépendantes"
+    },
+    {
+      "type": "competition",
+      "label": "Concours ou hackathon",
+      "examples": [
+        "prototype",
+        "challenge",
+        "prix d'équipe"
+      ],
+      "cv_section": "Concours et distinctions"
+    },
+    {
+      "type": "open_source",
+      "label": "Contribution open source",
+      "examples": [
+        "pull request",
+        "documentation",
+        "correction",
+        "tests"
+      ],
+      "cv_section": "Contributions"
+    },
+    {
+      "type": "informal_service",
+      "label": "Service ou assistance informelle",
+      "examples": [
+        "dépannage",
+        "assistance informatique",
+        "aide pratique"
+      ],
+      "cv_section": "Autres expériences pertinentes"
+    },
+    {
+      "type": "content_creation",
+      "label": "Création de contenu",
+      "examples": [
+        "visuels",
+        "articles",
+        "publication",
+        "vidéos"
+      ],
+      "cv_section": "Projets de communication"
+    },
+    {
+      "type": "extracurricular_activity",
+      "label": "Activité extrascolaire pertinente",
+      "examples": [
+        "équipe sportive",
+        "club",
+        "organisation"
+      ],
+      "cv_section": "Engagement et activités"
+    }
+  ]
+}

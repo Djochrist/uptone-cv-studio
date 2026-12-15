@@ -1,0 +1,4 @@
+split,records,unique_name_title_groups,purpose
+train,3006,2952,Entraînement SFT — résumé professionnel uniquement
+validation,403,396,Validation pendant le réglage — ne pas mélanger au train
+test,386,375,Évaluation finale — garder à l'écart de l'entraînement

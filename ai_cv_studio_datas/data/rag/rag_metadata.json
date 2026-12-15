@@ -1,0 +1,12 @@
+{
+  "recommended_embedding_unit": "one JSONL record = one retrieval chunk",
+  "vector_store": "PostgreSQL + pgvector (or compatible vector database)",
+  "metadata_filters": [
+    "language",
+    "profession",
+    "section",
+    "source_type"
+  ],
+  "privacy": "No full name, email, phone, contact line, employer name or institution name is included in these chunks.",
+  "chunk_count": 35730
+}

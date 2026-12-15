@@ -1,0 +1,9 @@
+{
+  "data/interview/all_conversations.jsonl": 37,
+  "data/experience_discovery/experience_discovery.jsonl": 57,
+  "data/experience_discovery/suggestion_catalog.jsonl": 15,
+  "data/experience_discovery/quality_evidence.jsonl": 15,
+  "data/cv_boosting/cv_impact_rewriting.jsonl": 25,
+  "data/tool_agent/tool_use_train.jsonl": 21,
+  "data/evaluation/test_cases.jsonl": 25
+}

@@ -1,0 +1,3 @@
+supplementary_file,canonical_cv_id,canonical_file,reason
+exemple_3_pages.pdf,CV00005,cv_0005_bandeau_photo.pdf,SHA-256 identical; excluded from corpus to avoid duplicate weighting
+exemple_4_pages.pdf,CV00041,cv_0041_barre_droite_photo.pdf,SHA-256 identical; excluded from corpus to avoid duplicate weighting

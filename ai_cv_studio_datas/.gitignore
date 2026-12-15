@@ -1,0 +1,16 @@
+# Données personnelles et données volumineuses
+data/cv_master_private.jsonl
+*.pdf
+*.zip
+
+# Environnements et caches
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example

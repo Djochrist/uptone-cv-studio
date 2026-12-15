@@ -1,0 +1,338 @@
+[
+  {
+    "name": "save_candidate_answer",
+    "description": "Enregistrer une réponse confirmée du candidat dans son dossier.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "candidate_id": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string",
+          "enum": [
+            "target_role",
+            "seniority",
+            "education",
+            "skills",
+            "languages",
+            "certifications",
+            "contact",
+            "preferences"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "object",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "candidate_id",
+        "field",
+        "value"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "add_experience",
+    "description": "Ajouter une expérience fournie et confirmée par le candidat.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cv_id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "responsibilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "cv_id",
+        "role",
+        "responsibilities"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "update_cv_section",
+    "description": "Mettre à jour le contenu d'une section du CV après validation du candidat.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cv_id": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string",
+          "enum": [
+            "professional_summary",
+            "skills",
+            "experience",
+            "education",
+            "certifications",
+            "languages",
+            "interests",
+            "projects"
+          ]
+        },
+        "content": {
+          "type": [
+            "string",
+            "object",
+            "array"
+          ]
+        }
+      },
+      "required": [
+        "cv_id",
+        "section",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "delete_cv_section",
+    "description": "Supprimer une section du CV après confirmation explicite.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cv_id": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "confirmed": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "cv_id",
+        "section",
+        "confirmed"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "reorder_cv_sections",
+    "description": "Réorganiser les sections dans l'ordre demandé.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cv_id": {
+          "type": "string"
+        },
+        "section_order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "cv_id",
+        "section_order"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_cv_template",
+    "description": "Appliquer un modèle graphique existant au CV.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cv_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string",
+          "enum": [
+            "classique",
+            "colonne_titres",
+            "barre_gauche",
+            "barre_droite",
+            "bandeau",
+            "chronologie",
+            "encadre",
+            "lisere"
+          ]
+        }
+      },
+      "required": [
+        "cv_id",
+        "template_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "attach_profile_photo",
+    "description": "Insérer une photo que l'utilisateur a déjà importée et autorisée.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cv_id": {
+          "type": "string"
+        },
+        "asset_id": {
+          "type": "string"
+        },
+        "placement": {
+          "type": "string",
+          "enum": [
+            "top_left",
+            "top_right",
+            "sidebar"
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "square",
+            "rounded"
+          ]
+        }
+      },
+      "required": [
+        "cv_id",
+        "asset_id",
+        "placement"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "crop_profile_photo",
+    "description": "Recadrer une photo importée selon une zone choisie dans l'éditeur.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "asset_id": {
+          "type": "string"
+        },
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "asset_id",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "search_cv_references",
+    "description": "Rechercher des extraits professionnels anonymisés dans la base RAG autorisée.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "profession": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string",
+          "enum": [
+            "professional_summary",
+            "skills",
+            "experience",
+            "achievements",
+            "work_method",
+            "certifications"
+          ]
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "export_cv_pdf",
+    "description": "Générer le PDF à partir des données du CV et du modèle sélectionné.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "cv_id": {
+          "type": "string"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "confirmed_by_user": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "cv_id",
+        "template_id",
+        "confirmed_by_user"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "dataset": "AI CV Studio",
+  "version": "1.1.0",
+  "date": "2026-12-15",
+  "based_on": "Version 1.0.0 training export plus curated conversation, discovery, CV-impact and tool-use examples.",
+  "principle": "Valoriser les expériences réellement vécues; utiliser les suggestions pour faire émerger des souvenirs, pas pour fabriquer des faits.",
+  "new_counts": {
+    "data/interview/all_conversations.jsonl": 37,
+    "data/experience_discovery/experience_discovery.jsonl": 57,
+    "data/experience_discovery/suggestion_catalog.jsonl": 15,
+    "data/experience_discovery/quality_evidence.jsonl": 15,
+    "data/cv_boosting/cv_impact_rewriting.jsonl": 25,
+    "data/tool_agent/tool_use_train.jsonl": 21,
+    "data/evaluation/test_cases.jsonl": 25
+  },
+  "sft_splits": [
+    {
+      "task": "interview",
+      "split": "train",
+      "file": "data/interview/sft_train.jsonl",
+      "records": 27
+    },
+    {
+      "task": "experience_discovery",
+      "split": "train",
+      "file": "data/experience_discovery/sft_train.jsonl",
+      "records": 41
+    },
+    {
+      "task": "quality_evidence",
+      "split": "train",
+      "file": "data/experience_discovery/quality_evidence_sft_train.jsonl",
+      "records": 10
+    },
+    {
+      "task": "cv_boosting",
+      "split": "train",
+      "file": "data/cv_boosting/sft_train.jsonl",
+      "records": 17
+    },
+    {
+      "task": "tool_agent",
+      "split": "train",
+      "file": "data/tool_agent/sft_train.jsonl",
+      "records": 15
+    },
+    {
+      "task": "interview",
+      "split": "validation",
+      "file": "data/interview/sft_validation.jsonl",
+      "records": 5
+    },
+    {
+      "task": "experience_discovery",
+      "split": "validation",
+      "file": "data/experience_discovery/sft_validation.jsonl",
+      "records": 8
+    },
+    {
+      "task": "quality_evidence",
+      "split": "validation",
+      "file": "data/experience_discovery/quality_evidence_sft_validation.jsonl",
+      "records": 2
+    },
+    {
+      "task": "cv_boosting",
+      "split": "validation",
+      "file": "data/cv_boosting/sft_validation.jsonl",
+      "records": 4
+    },
+    {
+      "task": "tool_agent",
+      "split": "validation",
+      "file": "data/tool_agent/sft_validation.jsonl",
+      "records": 3
+    },
+    {
+      "task": "interview",
+      "split": "test",
+      "file": "data/interview/sft_test.jsonl",
+      "records": 5
+    },
+    {
+      "task": "experience_discovery",
+      "split": "test",
+      "file": "data/experience_discovery/sft_test.jsonl",
+      "records": 8
+    },
+    {
+      "task": "quality_evidence",
+      "split": "test",
+      "file": "data/experience_discovery/quality_evidence_sft_test.jsonl",
+      "records": 3
+    },
+    {
+      "task": "cv_boosting",
+      "split": "test",
+      "file": "data/cv_boosting/sft_test.jsonl",
+      "records": 4
+    },
+    {
+      "task": "tool_agent",
+      "split": "test",
+      "file": "data/tool_agent/sft_test.jsonl",
+      "records": 3
+    }
+  ],
+  "limitations": [
+    "Les dialogues et appels d'outils de v1.1 sont des scénarios pédagogiques rédigés, non des conversations observées auprès de vrais candidats.",
+    "Les scénarios de tool-calling doivent être testés contre le backend réel avant entraînement de production.",
+    "L'ensemble conversationnel est un jeu de départ de petite taille et doit être enrichi, revu et évalué.",
+    "Les données et références CV antérieures restent soumises aux droits d'utilisation et aux risques de ré-identification.",
+    "Le modèle doit conserver un état séparant faits confirmés, suggestions en attente et activités futures proposées.",
+    "Les qualités comportementales doivent être illustrées par des exemples concrets; éviter les adjectifs génériques non étayés."
+  ]
+}
