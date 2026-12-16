@@ -23,6 +23,10 @@ from app.tool_service import (
     TOOL_DEFS, OPENAI_TOOLS, TOOL_BY_NAME, POLICY, validate_tool_args,
     execute_tool, create_confirmation
 )
+from app.model_client import ModelClient, get_model_client
+from app.orchestrator import (
+    chat_turn, resolve_pending_action, list_conversations, get_conversation
+)
 
 Base.metadata.create_all(bind=engine)
 ensure_schema_compat()
@@ -219,3 +223,53 @@ def get_export(export_id: str, user_id: str = Depends(get_current_user_id), db: 
     if not exported or exported.user_id != user_id or not Path(exported.path).exists():
         raise HTTPException(404, detail="Export introuvable.")
     return FileResponse(exported.path, media_type="application/pdf", filename="cv-ai-cv-studio.pdf")
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=8000)
+    conversation_id: str | None = None
+
+
+class ResolvePendingRequest(BaseModel):
+    approve: bool
+
+
+@app.post("/v1/chat")
+async def chat(
+    req: ChatRequest,
+    user_id: str = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+    model_client: ModelClient = Depends(get_model_client),
+):
+    return await chat_turn(db, user_id, req.conversation_id, req.message, model_client)
+
+
+@app.post("/v1/chat/{conversation_id}/pending/{pending_id}/resolve")
+async def resolve_pending(
+    conversation_id: str,
+    pending_id: str,
+    req: ResolvePendingRequest,
+    user_id: str = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+    model_client: ModelClient = Depends(get_model_client),
+):
+    return await resolve_pending_action(
+        db, user_id, conversation_id, pending_id, req.approve, model_client
+    )
+
+
+@app.get("/v1/conversations")
+def conversations(
+    user_id: str = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+):
+    return {"conversations": list_conversations(db, user_id)}
+
+
+@app.get("/v1/conversations/{conversation_id}")
+def conversation_detail(
+    conversation_id: str,
+    user_id: str = Depends(get_current_user_id),
+    db: Session = Depends(get_db),
+):
+    return get_conversation(db, user_id, conversation_id)

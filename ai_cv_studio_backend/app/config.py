@@ -38,5 +38,15 @@ CORS_ORIGINS = [
     ).split(",") if x.strip()
 ]
 
+# Orchestrateur agent (modèle derrière une API compatible OpenAI, ex. vLLM + LoRA).
+MODEL_API_BASE = os.getenv("MODEL_API_BASE", "http://localhost:8001/v1").rstrip("/")
+MODEL_API_KEY = os.getenv("MODEL_API_KEY", "")
+MODEL_NAME = os.getenv("MODEL_NAME", "uptone-tool-sft-v3")
+MODEL_TIMEOUT_SECONDS = float(os.getenv("MODEL_TIMEOUT_SECONDS", "90"))
+MODEL_MAX_TOKENS = int(os.getenv("MODEL_MAX_TOKENS", "512"))
+AGENT_MAX_TOOL_ITERATIONS = int(os.getenv("AGENT_MAX_TOOL_ITERATIONS", "5"))
+AGENT_MAX_HISTORY_MESSAGES = int(os.getenv("AGENT_MAX_HISTORY_MESSAGES", "24"))
+AGENT_PENDING_TTL_MINUTES = int(os.getenv("AGENT_PENDING_TTL_MINUTES", "10"))
+
 for directory in (STORAGE_DIR, ASSET_DIR, PREVIEW_DIR, EXPORT_DIR):
     directory.mkdir(parents=True, exist_ok=True)

@@ -71,8 +71,12 @@ Ne mets jamais la clé `service_role` dans l'application mobile.
 | GET | `/v1/previews/{preview_ref}` | Lire l'aperçu PDF |
 | POST | `/v1/previews/{preview_ref}/approve-export` | Confirmer depuis l'interface la dernière prévisualisation |
 | GET | `/v1/exports/{export_id}` | Télécharger le PDF final |
+| POST | `/v1/chat` | Envoyer un message à l'agent (crée ou poursuit une conversation) |
+| POST | `/v1/chat/{conversation_id}/pending/{pending_id}/resolve` | Confirmer ou annuler une action en attente |
+| GET | `/v1/conversations` | Lister les conversations de l'utilisateur |
+| GET | `/v1/conversations/{conversation_id}` | Lire une conversation et son action en attente |
 
-Toutes les routes `/v1` nécessitent une authentification. Toutes les ressources (CV, photos, aperçus, exports, analyses et propositions) sont filtrées par utilisateur.
+Toutes les routes `/v1` nécessitent une authentification. Toutes les ressources (CV, photos, aperçus, exports, analyses, propositions, conversations et actions en attente) sont filtrées par utilisateur.
 
 ## 5. Les 23 outils implémentés
 
@@ -146,6 +150,48 @@ Après confirmation de l'utilisateur, transmettre exactement le même objet à `
 
 Les confirmations expirent après 10 minutes et sont consommées une seule fois. Les opérations destructrices ne modifient que le CV du propriétaire authentifié.
 
+## 6.1 Orchestrateur de chat (agent)
+
+Le backend héberge l'orchestrateur qui relie le modèle Qwen3-4B (`uptone-tool-sft-v3`) aux 23 outils. Le modèle est appelé derrière une API compatible OpenAI (vLLM + LoRA en local/Colab, ou tout hébergeur compatible). L'application mobile ne parle qu'au backend avec le JWT Supabase ; elle ne contient aucune clé modèle.
+
+Le format d'inférence reproduit celui de l'entraînement : prompt système fixe sans schéma d'outil, appel d'outil `<tool_call>{"name": "...", "arguments": {...}}</tool_call>` dans le message assistant, résultat d'outil `<tool_response>...</tool_response>` dans un message `user`. Les arguments sont revalidés contre le JSON Schema avant toute exécution.
+
+Boucle : message utilisateur → modèle → si appel d'outil : validation → exécution (ou création d'une action en attente) → résultat formaté en phrase courte → modèle → réponse finale. Elle est bornée par `AGENT_MAX_TOOL_ITERATIONS` (5 par défaut).
+
+Un outil nécessitant une confirmation n'est jamais exécuté directement : `POST /v1/chat` renvoie `status="awaiting_confirmation"` et `pending_action`. L'application affiche le résumé et appelle `POST /v1/chat/{conversation_id}/pending/{pending_id}/resolve` avec `{"approve": true}` ou `{"approve": false}`. L'action est à usage unique, expire après `AGENT_PENDING_TTL_MINUTES` (10 min par défaut) et est liée au hash exact des arguments. En cas de refus, le brouillon n'est pas modifié.
+
+Variables `.env` :
+
+```env
+MODEL_API_BASE=http://localhost:8001/v1
+MODEL_API_KEY=
+MODEL_NAME=uptone-tool-sft-v3
+MODEL_TIMEOUT_SECONDS=90
+MODEL_MAX_TOKENS=512
+AGENT_MAX_TOOL_ITERATIONS=5
+AGENT_MAX_HISTORY_MESSAGES=24
+AGENT_PENDING_TTL_MINUTES=10
+```
+
+Avec vLLM + LoRA, `MODEL_API_BASE` pointe sur `http://<hôte>:8001/v1` et `MODEL_NAME` sur le nom du module LoRA exposé (`--enable-lora --lora-modules uptone-tool-sft-v3=/chemin/adapter`).
+
+Sans GPU, lancer le serveur factice dans un second terminal :
+
+```bash
+python scripts/mock_model_server.py
+```
+
+Puis tester :
+
+```bash
+curl -X POST http://localhost:8000/v1/chat \
+  -H "Authorization: Bearer local-dev-token" \
+  -H "Content-Type: application/json" \
+  -d '{"message": "Montre-moi mon CV"}'
+```
+
+Le serveur factice reconnaît « cv / profil / montre », « ajoute un stage » (déclenche une confirmation) et « photo » (renvoie une `client_action`).
+
 ## 7. Photo : flux mobile
 
 1. L'agent appelle `request_profile_photo_upload`. Le résultat contient `client_action.type = open_media_picker`.
@@ -189,7 +235,7 @@ L'agent IA ne doit pas appeler les outils directement depuis le téléphone avec
 pytest -q
 ```
 
-Les tests couvrent l'authentification, le brouillon, un outil sensible, l'ajout d'expérience avec confirmation, l'upload photo, l'aperçu et l'export PDF, l'analyse d'offre et l'isolation des références.
+Les tests couvrent l'authentification, le brouillon, un outil sensible, l'ajout d'expérience avec confirmation, l'upload photo, l'aperçu et l'export PDF, l'analyse d'offre, l'isolation des références, ainsi que l'orchestrateur de chat (format des messages, parsing `<tool_call>`, boucle d'outils, actions en attente, confirmations/annulations, erreurs renvoyées au modèle et conversations).
 
 ## 11. Limites connues à traiter avant production
 
@@ -208,12 +254,15 @@ Les tests couvrent l'authentification, le brouillon, un outil sensible, l'ajout 
 
 ```text
 app/
+  agent_prompt.py         # prompt système, parsing <tool_call>, formatage des résultats
   auth.py                 # demo ou validation JWT Supabase
   config.py               # configuration et stockage
   cv_schema.py            # modèle de brouillon
   database.py             # SQLAlchemy
   main.py                 # endpoints FastAPI
+  model_client.py         # client HTTP compatible OpenAI vers le modèle
   models.py               # tables
+  orchestrator.py         # boucle agent, conversations, actions en attente
   pdf_renderer.py         # rendu PDF A4
   tool_service.py          # validation et exécution des 23 outils
   data/
@@ -222,6 +271,10 @@ app/
     candidate_cv.schema.json
 examples/
   mobile_client.ts
+scripts/
+  mock_model_server.py    # serveur modèle factice pour tester sans GPU
 tests/
+  test_agent_prompt.py
   test_api.py
+  test_orchestrator.py
 ```
