@@ -2,7 +2,7 @@
 
 Backend FastAPI correspondant au catalogue d'outils `tool_definitions_v3.json` de ton dataset v1.2. Il fournit les opérations de brouillon, les 23 outils de l'agent, les confirmations explicites, les photos, les aperçus PDF et l'export PDF.
 
-> **Statut :** MVP local exécutable et testable. Ce n'est pas encore une infrastructure de production multi-instance. Avant un lancement public, configure Supabase Auth, un stockage privé objet, sauvegardes, rate limiting, monitoring, suppression/expiration des fichiers et tests de charge.
+> **Statut :** MVP exécutable et testé localement ; base Supabase PostgreSQL créée avec schéma et RLS. Ce n'est pas encore une infrastructure de production multi-instance. Avant un lancement public, terminer la configuration Supabase Auth (redirect URLs, protection des mots de passe compromis, SMTP), ajouter un stockage privé objet, des sauvegardes, du rate limiting, du monitoring, la suppression/expiration des fichiers et des tests de charge.
 
 ## 1. Prérequis
 
@@ -41,20 +41,33 @@ Authorization: Bearer local-dev-token
 
 Le mode `demo` est réservé au développement local. Il donne accès à un utilisateur de démonstration unique et ne doit jamais être exposé publiquement.
 
-## 3. Authentification Supabase
+## 3. Authentification et base Supabase
+
+Projet Supabase : `uptone-cv-studio` (`mzvpugqgarqgyeyqmkti`, région `eu-west-1`).
+
+- URL : `https://mzvpugqgarqgyeyqmkti.supabase.co`
+- JWKS : `https://mzvpugqgarqgyeyqmkti.supabase.co/auth/v1/.well-known/jwks.json` (signature ES256)
+- Clé publiable client : `sb_publishable_KgNSBFVdQCIohFXYskN0oQ_4wqrkDJL` (à utiliser dans l'app Android ; ne jamais mettre la clé `service_role` dans l'application)
+
+Schéma PostgreSQL appliqué par `supabase/migrations/20261216200005_uptone_core_schema.sql` : 12 tables, RLS activée sans politique et privilèges retirés à `anon`/`authenticated`. Seul le backend (via `DATABASE_URL`, rôle `postgres`) lit et écrit la base ; la Data API Supabase ne doit pas être utilisée pour ces tables.
 
 Dans `.env` :
 
 ```env
 AUTH_MODE=supabase
-SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-SUPABASE_JWKS_URL=https://YOUR_PROJECT.supabase.co/auth/v1/.well-known/jwks.json
+SUPABASE_URL=https://mzvpugqgarqgyeyqmkti.supabase.co
+SUPABASE_JWKS_URL=https://mzvpugqgarqgyeyqmkti.supabase.co/auth/v1/.well-known/jwks.json
 SUPABASE_JWT_AUDIENCE=authenticated
+DATABASE_URL=postgresql+psycopg://postgres.mzvpugqgarqgyeyqmkti:[MOT_DE_PASSE_DB]@[HOST_POOLER]:5432/postgres?sslmode=require
 ```
 
-Le client mobile transmet le JWT de session Supabase dans `Authorization: Bearer <access_token>`. Le backend vérifie la signature du JWT et utilise `sub` comme propriétaire. Une clé HS256 legacy peut être utilisée avec `SUPABASE_JWT_SECRET` si et seulement si ton projet Supabase utilise effectivement cette méthode de signature.
+Pour `DATABASE_URL`, copier la chaîne « Session pooler » (IPv4, port 5432) depuis le Dashboard Supabase → **Connect** (ou la connexion directe si le réseau supporte IPv6), remplacer `postgresql://` par `postgresql+psycopg://` et renseigner le mot de passe de la base. Le host du pooler ne se déduit pas de la région : le copier depuis le Dashboard. Ne jamais commiter `.env`.
 
-Ne mets jamais la clé `service_role` dans l'application mobile.
+Le client mobile transmet le JWT de session Supabase dans `Authorization: Bearer <access_token>`. Le backend vérifie la signature ES256 via JWKS, l'émetteur, l'audience et l'expiration, puis utilise `sub` comme propriétaire. Une clé HS256 legacy peut être utilisée avec `SUPABASE_JWT_SECRET` si et seulement si le projet utilise effectivement cette méthode de signature.
+
+Authentification Supabase vérifiée : inscription email/mot de passe activée, confirmation d'email obligatoire, inscriptions anonymes désactivées. À faire dans le Dashboard :
+- **Authentication → URL Configuration** : ajouter le deep link de confirmation de l'app Android (par exemple `uptonecvstudio://auth-callback`) aux Redirect URLs.
+- Avant mise en production : activer la protection contre les mots de passe compromis, le CAPTCHA/rate limiting et un SMTP dédié (l'envoi d'emails par défaut est limité).
 
 ## 4. Routes principales
 
@@ -219,15 +232,13 @@ Les huit identifiants de modèles sont pris en charge avec des compositions dist
 - Avant `add_cv_experience`, l'agent doit demander et faire confirmer si l'activité est terminée ou toujours en cours. Le contrat v1.2 ne possède pas de champ `status`; le backend utilise les marqueurs de période (`en cours`, `à ce jour`, `present`, `current`) pour reconnaître une activité en cours, et considère sinon l'activité comme terminée après confirmation. Ne pas appeler l'outil si ce statut reste incertain.
 - Le preset de recadrage `face_center` est un positionnement vertical heuristique, pas une détection biométrique du visage.
 
-## 9. Appel depuis React Native / Expo
+## 9. Client mobile Android (Kotlin)
 
-Voir `examples/mobile_client.ts`. Le code présente :
-- l'appel d'un outil;
-- la création d'une confirmation utilisateur;
-- l'import d'une photo depuis Expo ImagePicker;
-- l'ouverture d'un PDF renvoyé par le backend.
+L'application native Kotlin gère l'inscription et la connexion via Supabase Auth (URL et clé publiable ci-dessus), puis appelle l'API backend avec `Authorization: Bearer <access_token>`. Elle n'embarque aucune clé modèle ni clé `service_role`.
 
-L'agent IA ne doit pas appeler les outils directement depuis le téléphone avec une clé secrète de fournisseur LLM. Le modèle est appelé depuis un orchestrateur backend, qui contrôle la liste d'outils et leur exécution. `GET /v1/tools` expose à la fois les schémas canoniques, les objets OpenAI-compatible et les politiques. Pour la sélection photo Expo, installe `expo-image-picker`; le fichier mobile donne un gestionnaire de l'action `open_media_picker`.
+Parcours : inscription/connexion → chat avec menu latéral donnant accès au Studio (brouillon, photo, aperçu, export). Les actions sensibles passent par `pending_action` (résolution dans le chat) ou `POST /v1/confirmations` (confirmation depuis l'interface).
+
+L'agent IA ne doit pas appeler les outils directement depuis le téléphone avec une clé secrète de fournisseur LLM. Le modèle est appelé depuis l'orchestrateur backend, qui contrôle la liste d'outils et leur exécution. `GET /v1/tools` expose à la fois les schémas canoniques, les objets OpenAI-compatible et les politiques. `examples/mobile_client.ts` reste un exemple historique du backend (React Native/Expo), non utilisé par l'app Kotlin.
 
 ## 10. Tests
 
@@ -235,12 +246,12 @@ L'agent IA ne doit pas appeler les outils directement depuis le téléphone avec
 pytest -q
 ```
 
-Les tests couvrent l'authentification, le brouillon, un outil sensible, l'ajout d'expérience avec confirmation, l'upload photo, l'aperçu et l'export PDF, l'analyse d'offre, l'isolation des références, ainsi que l'orchestrateur de chat (format des messages, parsing `<tool_call>`, boucle d'outils, actions en attente, confirmations/annulations, erreurs renvoyées au modèle et conversations).
+Les tests couvrent l'authentification (dont la validation JWT Supabase ES256 via JWKS), le brouillon, un outil sensible, l'ajout d'expérience avec confirmation, l'upload photo, l'aperçu et l'export PDF, l'analyse d'offre, l'isolation des références, ainsi que l'orchestrateur de chat (format des messages, parsing `<tool_call>`, boucle d'outils, actions en attente, confirmations/annulations, erreurs renvoyées au modèle et conversations).
 
 ## 11. Limites connues à traiter avant production
 
 - Le stockage de fichiers est local au serveur. Remplacer par un bucket privé Supabase Storage ou S3 en production.
-- SQLite convient au prototype mono-instance. `psycopg` est inclus pour connecter PostgreSQL avec `DATABASE_URL=postgresql+psycopg://...` en SaaS.
+- SQLite reste la base locale par défaut (tests et prototypage). La base Supabase PostgreSQL est créée avec le schéma et la RLS ; pour un déploiement multi-instance, utiliser `DATABASE_URL` avec le pooler et ajouter des migrations versionnées pour toute évolution du schéma.
 - Le MVP gère un brouillon CV actif par utilisateur. Prévoir une table `cv_documents` avec plusieurs identifiants par utilisateur si l'application doit gérer plusieurs CV simultanés.
 - Le mode demo n'est pas sécurisé pour Internet.
 - Les événements d'audit sont enregistrés, mais une politique de rétention/export est à définir.
@@ -273,8 +284,12 @@ examples/
   mobile_client.ts
 scripts/
   mock_model_server.py    # serveur modèle factice pour tester sans GPU
+supabase/
+  migrations/
+    20261216200005_uptone_core_schema.sql  # schéma PostgreSQL + RLS
 tests/
   test_agent_prompt.py
   test_api.py
+  test_auth_supabase.py
   test_orchestrator.py
 ```
