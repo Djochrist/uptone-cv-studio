@@ -42,16 +42,29 @@ def _parse_args(raw):
     return {}
 
 
-def _expected_first_decision(messages):
-    for message in messages:
-        if message.get("role") != "assistant":
+def _decision_point(messages):
+    """Renvoie (index, décision attendue) pour le premier message assistant qui
+    suit un message utilisateur.
+
+    Certaines conversations commencent par un message assistant (proposition
+    ou accusé de réception d'un tour précédent) avant le premier message
+    utilisateur : ce n'est pas la décision évaluée. On ne cherche donc pas le
+    premier assistant absolu, mais le premier assistant après un user.
+
+    Retourne (None, décision no_tool) si aucun point de décision n'existe.
+    """
+    seen_user = False
+    for i, message in enumerate(messages):
+        if message.get("role") == "user":
+            seen_user = True
             continue
-        for call in message.get("tool_calls") or []:
-            fn = call.get("function", {})
-            if fn.get("name"):
-                return {"kind": "tool", "name": fn["name"], "arguments": _parse_args(fn.get("arguments"))}
-        return {"kind": "no_tool", "name": None, "arguments": None}
-    return {"kind": "no_tool", "name": None, "arguments": None}
+        if seen_user and message.get("role") == "assistant":
+            for call in message.get("tool_calls") or []:
+                fn = call.get("function", {})
+                if fn.get("name"):
+                    return i, {"kind": "tool", "name": fn["name"], "arguments": _parse_args(fn.get("arguments"))}
+            return i, {"kind": "no_tool", "name": None, "arguments": None}
+    return None, {"kind": "no_tool", "name": None, "arguments": None}
 
 
 def _parse_generated(text: str):
@@ -75,16 +88,25 @@ def _parse_generated(text: str):
 
 
 def evaluate_first_turns(model, tokenizer, rows, schemas, limit=None, batch_size=8, max_new_tokens=256):
-    """Génère la première décision pour chaque conversation et calcule les métriques."""
+    """Génère la première décision pour chaque conversation et calcule les métriques.
+
+    Le contexte de prompt est l'historique complet précédant le point de
+    décision (messages système + éventuel message assistant initial + messages
+    utilisateur), pas seulement système + premier user.
+    """
     cases = []
     for idx, row in enumerate(rows):
         messages = row.get("messages") or []
         if not messages:
             continue
-        expected = _expected_first_decision(messages)
-        system = next((m.get("content") for m in messages if m.get("role") == "system"), "")
-        user = next((m.get("content") for m in messages if m.get("role") == "user"), "")
-        cases.append({"index": idx, "system": system, "user": user, "expected": expected})
+        decision_idx, expected = _decision_point(messages)
+        if decision_idx is None:
+            continue
+        context = messages[:decision_idx]
+        user = next(
+            (m.get("content") for m in reversed(context) if m.get("role") == "user"), ""
+        )
+        cases.append({"index": idx, "context": context, "user": user, "expected": expected})
     if limit:
         cases = cases[:limit]
 
@@ -101,10 +123,7 @@ def evaluate_first_turns(model, tokenizer, rows, schemas, limit=None, batch_size
         batch = cases[start:start + batch_size]
         prompts = [
             tokenizer.apply_chat_template(
-                [
-                    {"role": "system", "content": case["system"]},
-                    {"role": "user", "content": case["user"]},
-                ],
+                case["context"],
                 tokenize=False,
                 add_generation_prompt=True,
             )
